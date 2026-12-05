@@ -16,7 +16,7 @@ bibtex = '''
 [image]
 src = "/assets/media/publications/democratizing-label-free-localization-on-device-wifi-rtt-channel-charting.png"
 alt = ""
-width = 300
-height = 248
+width = 397
+height = 267
 sizes = "(max-width: 300px) 100vw, 300px"
 class = "attachment-medium size-medium"
