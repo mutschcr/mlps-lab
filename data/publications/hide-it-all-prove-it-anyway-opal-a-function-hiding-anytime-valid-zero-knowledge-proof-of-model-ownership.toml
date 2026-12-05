@@ -1,0 +1,26 @@
+title = "Hide It All, Prove It Anyway: OPAL, a Function-Hiding, Anytime-Valid Zero-Knowledge Proof of Model Ownership"
+authors = ["Redwanul Karim", "Tobias Feigl", "Christopher Mutschler", "Felix Ott"]
+date = "2027-01-01"
+venue = "41th Conference on Artificial Intelligence (AAAI)"
+profiles = ["christopher-mutschler", "jonas-pirkl"]
+doi = "" 
+abstract = "We present OPAL, a one-shot dispute protocol that lifts all three limits under one algebraic interface. A function-hiding functional commitment collapses the tests of four standard watermark families to one sufficient statistic, and a single zero-knowledge proof certifies an anytime-valid e-process over it, so Ville’s inequality bounds the false-positive rate at α under data-dependent stopping"
+bibtex = '''
+@INPROCEEDINGS{11213350,
+  author={Karim, Redwanul and Feigl, Tobias and Mutschler, Christopher and Ott, Felix},
+  booktitle={41th Conference on Artificial Intelligence (AAAI)}, 
+  title={Hide It All, Prove It Anyway: OPAL, a Function-Hiding, Anytime-Valid Zero-Knowledge Proof of Model Ownership}, 
+  year={2027},
+  volume={},
+  number={}}'''
+
+[links]
+Website = ""
+
+[image]
+src = "/assets/media/publications/hide-it-all-prove-it-anyway-opal-a-function-hiding-anytime-valid-zero-knowledge-proof-of-model-ownership.png"
+alt = ""
+width = 644
+height = 372
+sizes = "(max-width: 300px) 100vw, 300px"
+class = "attachment-medium size-medium"
