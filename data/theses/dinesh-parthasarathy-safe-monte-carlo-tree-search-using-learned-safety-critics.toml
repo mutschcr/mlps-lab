@@ -10,7 +10,7 @@ finished = "2022"
 summary = "Thesis available for download here: Dinesh Parthsarathy: Safe Monte Carlo Tree Search using Learned Safety Critics"
 
 body_html = '''
-<p class="wp-block-paragraph">Thesis available for download here: <a href="https://download.cmutschler.de/thesis/2022-Parthasarathy.pdf">Dinesh Parthsarathy: Safe Monte Carlo Tree Search using Learned Safety Critics</a></p>
+<p class="wp-block-paragraph">Thesis available for download here: <a href="https://download.mlps-lab.de/thesis/2022-Parthasarathy.pdf">Dinesh Parthsarathy: Safe Monte Carlo Tree Search using Learned Safety Critics</a></p>
 
 <h4 class="wp-block-heading">Background</h4>
 

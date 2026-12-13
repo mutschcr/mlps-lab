@@ -7,8 +7,8 @@ doi = "https://doi.org/10.1109/ITSC45102.2020.9294396"
 abstract = '''
 We use domain randomization to study simulation-to-reality transfer for a high-speed collision avoidance scenario. We train the policy not only on a single version of the setup but on several variations. Our experiments show that the resulting policy is able to generalize much better to different values for the vehicle speed and distance from the obstacle compared to policies trained in the non-randomized version of the setup.
 
-Video: https://download.cmutschler.de/publications/2020/ITSC/0703_VP.mp4
-Slides: https://download.cmutschler.de/publications/2020/ITSC/0703_PS.pdf'''
+Video: https://download.mlps-lab.de/publications/2020/ITSC/0703_VP.mp4
+Slides: https://download.mlps-lab.de/publications/2020/ITSC/0703_PS.pdf'''
 bibtex = '''
 @INPROCEEDINGS{9294396,
   author={Kontes, Georgios D. and Scherer, Daniel D. and Nisslbeck, Tim and Fischer, Janina and Mutschler, Christopher},
