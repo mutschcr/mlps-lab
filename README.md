@@ -15,7 +15,7 @@ Die veröffentlichte Website steht unter `docs/`. Sie besteht aus HTML, CSS und 
 | Publikation hervorheben | Auswahl und Reihenfolge in `data/publication-highlights.toml`. |
 | Nachricht veröffentlichen | Eine Datei pro Meldung in `data/news/`. Der Kurztext genügt, für einen ausführlichen Artikel kann ein eigener Text mit Bildern ergänzt werden. Siehe [NEWS.md](NEWS.md). |
 | Farben, Schrift oder Links ändern | `docs/assets/css/style.css`; Bereichsstile im selben Verzeichnis. |
-| Bild hinzufügen | `docs/assets/media/`, zum Beispiel im Unterordner für Jahr und Monat. Für größere Dokumente die Datei zuerst auf `download.cmutschler.de` hochladen und dann ihre HTTPS-Adresse im Inhalt verwenden. |
+| Bild hinzufügen | `docs/assets/media/`, zum Beispiel im Unterordner für Jahr und Monat. Für größere Dokumente die Datei zuerst auf `github.com/mutschcr/mlps-lab-data` hochladen und dann ihre HTTPS-Adresse im Inhalt verwenden. |
 
 ## Lokal testen
 
@@ -36,7 +36,7 @@ In GitHub unter **Settings → Pages** den gewünschten Branch und **/docs** als
 
 ## Übernommene Medien
 
-`python3 scripts/fetch_media.py --check` prüft den Bestand aus der früheren Mediathek. Hinweise zu den zwei extern zu hinterlegenden PDFs und zu fehlenden Originalauflösungen stehen in der Medien-Dokumentation.
+Die frühere Medienmigration ist abgeschlossen. Hinweise zum übernommenen Bestand und zu den zwei extern gehosteten PDFs stehen in der Medien-Dokumentation.
 
 ## Layout vergleichen
 

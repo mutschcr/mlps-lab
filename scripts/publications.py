@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import math
+import posixpath
 import re
 import tomllib
 import unicodedata
@@ -17,9 +18,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from urllib.parse import quote, unquote, urljoin, urlsplit
-
-from paths import ORIGIN, localize
+from urllib.parse import quote, unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,24 +41,35 @@ def marked_section(document: str, markers: tuple[str, str], content: str) -> str
     return f"{before}{start}\n{content}\n{end}{after}"
 
 
-def original_asset(source: str) -> str:
-    if source.startswith("/assets/media/"):
-        filename = quote(source.removeprefix("/assets/media/"), safe="/-._~")
-        return f"{ORIGIN}/wp-content/uploads/{filename}"
-    return source
+def relative_local(target: str, page: str) -> str:
+    """Return a root-relative local URL relative to a generated page."""
+    path = posixpath.relpath(target, posixpath.dirname(page) if page.endswith(".html") else page or "/")
+    if path == ".":
+        return "./"
+    return quote(path, safe="/-._~!$&'()*+,;=:@") + ("/" if target.endswith("/") else "")
+
+
+def localize(value: str, page: str) -> str:
+    """Keep external links and make local root paths relative to the page."""
+    value = (value or "").strip()
+    if not value or value.startswith(("#", "mailto:", "tel:", "data:")):
+        return value
+    parsed = urlsplit(value)
+    if parsed.scheme or parsed.netloc:
+        return value
+    if parsed.path.startswith("/"):
+        return parsed._replace(path=relative_local(parsed.path, page)).geturl()
+    return value
 
 
 def present_asset(source: str, route: str) -> str:
-    # An original may have been restored under its original name only. The URL
-    # map can also identify another authentic size of the same attachment.
-    for value in dict.fromkeys((source, original_asset(source))):
-        target = localize(value, route)
-        if not target or urlsplit(target).scheme or urlsplit(target).netloc:
-            continue
-        path = unquote(urlsplit(urljoin(ORIGIN + route, target)).path).lstrip("/")
-        if (ROOT / "docs" / path).is_file():
-            return target
-    return ""
+    parsed = urlsplit(source)
+    if parsed.scheme or parsed.netloc or not parsed.path.startswith("/assets/"):
+        return ""
+    path = unquote(parsed.path)
+    if not (ROOT / "docs" / path.lstrip("/")).is_file():
+        return ""
+    return relative_local(path, route)
 
 
 def image_tag(image: dict, route: str, *, eager: bool = False) -> str:
@@ -82,7 +92,7 @@ def image_tag(image: dict, route: str, *, eager: bool = False) -> str:
         else:
             full = max(image.get("sources", {}), key=lambda d: int(d.removesuffix("w")), default=None)
             source = image["sources"][full] if full else image["src"]
-            src = original_asset(source)
+            raise ValueError(f"Missing local publication image: {source}")
     attrs = {
         "src": src,
         "alt": image.get("alt", ""),
