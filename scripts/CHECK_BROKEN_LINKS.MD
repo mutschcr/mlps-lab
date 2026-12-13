@@ -16,6 +16,18 @@ On Windows, you can use `py -3 check_links.py .\public`. If you omit the directo
 
 **Choose the site root carefully.** With `./public` as the root, a link to `/images/logo.png` points to `./public/images/logo.png`. A relative link like `images/logo.png` starts from the HTML file's directory unless the page specifies a `<base href>`.
 
+### Scanning a subfolder
+
+If your site contains `pages/we-start-our-lab.html` and `assets/media/2026/07/mlps-logo_utn.png`, the relative URL `../assets/media/2026/07/mlps-logo_utn.png` goes up one directory from the HTML file. The default scan follows that path even when you scan only `pages`. It can check file existence outside the scan directory, but it does not read those HTML files to verify anchors.
+
+To check only pages under `pages` while resolving both `../assets/logo.png` and `/assets/logo.png` against the same website, run this from the site directory.
+
+```sh
+python3 check_links.py pages --site-root . -v
+```
+
+With `--site-root`, URL paths stop at the website root as they would in a browser. The checker can read linked HTML files elsewhere within that root to verify anchors without scanning their outgoing links. For an untrusted tree, use `--site-root` with the scan directory itself and keep external checks off.
+
 ## Common commands
 
 Show every link, including successful and skipped checks.
@@ -43,6 +55,7 @@ python3 check_links.py ./public -v > link-report.txt
 | Argument | Default | Purpose |
 | --- | --- | --- |
 | `root` | Current directory | Directory to scan recursively |
+| `--site-root DIR` | Unset | Set the website root to the scan directory or an ancestor and limit local checks to that tree |
 | `--external` | Off | Check HTTP and HTTPS destinations |
 | `--workers N` | `4` | Maximum concurrent web requests, from 1 to 128 |
 | `--timeout SECONDS` | `10` | Socket timeout for web checks, greater than 0 and at most 86400 |
@@ -55,9 +68,9 @@ python3 check_links.py ./public -v > link-report.txt
 ```text
 Scanning /site
   index.html: 3 links
-  docs/index.html: 1 links
+  docs/index.html: 1 link
 Checking 4 references
-BROKEN index.html:4 src='logo.png' — 'missing file logo.png'
+BROKEN index.html:4 src='logo.png' — 'missing file /site/logo.png'
 BROKEN index.html:5 href='docs/#intro' — 'missing #intro in docs/index.html'
 2 HTML files, 4 references | 2 OK, 2 broken, 0 uncertain, 0 skipped, 0 scan errors
 ```
