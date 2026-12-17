@@ -1,0 +1,239 @@
+title = "Budget Conditioned RL with cross-budget experience reuse"
+type = "Master Thesis"
+status = "open"
+tags = ["Reinforcement Learning", "Safe RL", "Machine Learning", "Optimization"]
+posted = "2026-12-17"
+summary = "Investigate cross-budget experience reuse, hindsight budget relabeling, and importance-sampling methods to improve the sample efficiency and generalization of budget-conditioned policies in constrained reinforcement learning."
+filename_owner = "alexander mattick"
+image="../assets/media/2026/12/FlexibleBudget.png"
+supervisors = ["Alexander Mattick", "Christopher Mutschler"]
+body_html = '''
+<h2>Background and motivation</h2>
+
+<p>Constrained Reinforcement Learning (CRL) considers sequential decision-making problems in which an agent is required to maximize its expected return while satisfying one or more constraints on its behavior. In the constrained Markov decision process (CMDP) formulation, these constraints are commonly expressed through an additional cost signal and an upper bound on the expected cumulative cost.</p>
+
+<p>This allows safety requirements to be specified separately from the task reward, rather than implicitly encoding them through a fixed penalty coefficient. Approaches such as Constrained Policy Optimization (CPO) and Lagrangian methods provide different mechanisms for enforcing such constraints during policy optimization.</p>
+
+<p>A common training setup assumes that the cost bound is specified in advance and remains fixed throughout training and deployment. In practical applications, however, an appropriate bound may depend on the operational requirements of the system.</p>
+
+<p>For example, a navigation agent may be required to maintain a larger safety margin in one deployment than in another, at the expense of task efficiency. Training an independent policy for each possible cost bound is computationally expensive and does not exploit the correlations between the corresponding optimization problems.</p>
+
+<p>Budget conditioning may additionally enable curriculum learning, where relatively permissive cost constraints are used at the beginning of training and gradually tightened as the policy improves.</p>
+
+<h2>Mathematical foundations</h2>
+
+<p>This thesis investigates a single budget-conditioned policy that can adapt its behavior to different cost bounds without retraining:</p>
+
+\[
+\pi_{\theta,d}(a\mid s)
+=\pi_\theta(a\mid s,d),
+\qquad
+d\in[d_{\min},d_{\max}].
+\]
+
+<p>The environment dynamics, reward function, and cost function are shared across budgets. Only the constraint threshold varies between episodes.</p>
+
+<p>In contrast to budgeted Markov decision processes (BMDPs), the policy does not choose or update its budget during a trajectory. The budget represents an externally specified bound on expected cumulative cost rather than a remaining allowance that is decremented at each step.</p>
+
+<p>For a trajectory \(\tau\), define the discounted cumulative reward and cost as</p>
+
+\[
+G_x(\tau)
+=\sum_{t=0}^{H-1}\gamma^t x_t,
+\qquad x\in\{r,c\},
+\]
+
+<p>with corresponding expected returns</p>
+
+\[
+J_x(\theta,d)
+=\mathbb{E}_{\tau\sim\pi_{\theta,d}}
+[G_x(\tau)].
+\]
+
+<p>Given a training distribution \(p(d)\) over budgets, the objective is to learn a shared policy parameterization that solves the constrained optimization problem for each budget:</p>
+
+\[
+\begin{aligned}
+\max_\theta\quad
+&\mathbb{E}_{d\sim p}[J_r(\theta,d)]\\
+\text{s.t.}\quad
+&J_c(\theta,d)\leq d,
+\qquad \forall d\in\mathcal{D}.
+\end{aligned}
+\]
+
+<p>Importantly, the cost constraint must be satisfied individually for each budget rather than merely on average across budgets.</p>
+
+<p>For independently and exactly optimized CMDPs, the feasible policy sets are nested as the budget increases. Consequently, the optimal achievable reward is nondecreasing:</p>
+
+\[
+d_1\leq d_2
+\quad\Longrightarrow\quad
+J_r^*(d_1)\leq J_r^*(d_2).
+\]
+
+<p>A neural policy with shared parameters does not automatically exhibit this property. The objective is therefore not only to satisfy individual cost constraints but also to approximate the achievable reward-cost frontier across the entire budget range.</p>
+
+<h2>Cross-budget experience reuse</h2>
+
+<p>Budget-conditioned policies have already been investigated in existing research, for example through Constraint-Conditioned Policy Optimization (CCPO). The central contribution of this thesis is therefore not budget conditioning itself, but the investigation of how experience collected under one budget can be reused to optimize policies under other budgets.</p>
+
+<p>A trajectory collected under budget \(d_1\) consists of transitions that are also possible under another budget \(d_2\), because the environment dynamics, rewards, and costs are independent of the budget. Such a trajectory can therefore be relabeled with an alternative budget without changing its observed rewards or costs.</p>
+
+<p>However, the trajectory distribution depends on the budget through the behavior policy. Treating relabeled trajectories as on-policy data would generally introduce bias.</p>
+
+<p>Let \(\mu(a\mid s,d_1)\) denote the actual behavior policy at the time of data collection. For a target budget \(d_2\), the per-action importance ratio is given by</p>
+
+\[
+w_t(d_1,d_2)
+=
+\frac{\pi_\theta(a_t\mid s_t,d_2)}
+{\mu(a_t\mid s_t,d_1)}.
+\]
+
+<p>The corresponding trajectory-level importance weight is</p>
+
+\[
+W(\tau;d_1,d_2)
+=
+\prod_{t=0}^{H-1}w_t(d_1,d_2).
+\]
+
+<p>Provided that the behavior policy has sufficient support to cover the target trajectory distribution, the expected reward and cost under the target budget can be estimated using trajectories collected under the original budget:</p>
+
+\[
+J_x(\theta,d_2)
+=
+\mathbb{E}_{\tau\sim\mu_{d_1}}
+\left[
+W(\tau;d_1,d_2)G_x(\tau)
+\right].
+\]
+
+<p>This establishes a mathematical foundation for cross-budget experience reuse. Importantly, the importance ratio must use the recorded behavior policy probabilities, including the policy version at collection time, rather than the current policy evaluated at the original budget.</p>
+
+<p>Furthermore, a single action-level importance ratio generally does not correct differences in state visitation. Although trajectory-level importance sampling provides an exact correction under appropriate assumptions, products of importance ratios can exhibit high variance, particularly for long trajectories or substantially different policies.</p>
+
+<p>The thesis will investigate the resulting bias-variance trade-offs, including per-decision importance sampling and clipped importance weights, as well as alternative off-policy estimators.</p>
+
+<h2>Hindsight budget relabeling</h2>
+
+<p>In addition to independently sampling alternative budgets, this thesis investigates a hindsight-based relabeling strategy inspired by Hindsight Experience Replay (HER) and hindsight policy gradients.</p>
+
+<p>The central idea is to select alternative budgets based on the observed cumulative cost of a trajectory:</p>
+
+\[
+d_2\sim q(d_2\mid\tau,d_1).
+\]
+
+<p>For example, target budgets can be selected near the observed cumulative cost \(G_c(\tau)\), providing potentially informative training examples close to the constraint boundary, including both feasible and violating rollouts.</p>
+
+<p>Unlike conventional hindsight goal relabeling, the underlying reward and cost signals do not change. Only the constraint threshold and the corresponding target policy change.</p>
+
+<p>Because the relabeling distribution depends on the observed trajectory, policy importance weighting alone is insufficient to correct the resulting selection bias. For an objective averaged over a target budget distribution \(p(d_2)\), an additional correction is required:</p>
+
+\[
+\widetilde{W}(\tau;d_1,d_2)
+=
+W(\tau;d_1,d_2)
+\frac{p(d_2)}
+{q(d_2\mid\tau,d_1)}.
+\]
+
+<p>Under appropriate support assumptions, this provides a joint-distribution correction for trajectory-level estimates. A mixture of independent budget sampling and cost-based hindsight relabeling can be used to maintain coverage of the target budget distribution.</p>
+
+<p>Crucially, observing an individual trajectory whose cumulative cost is below a particular threshold does not establish that the corresponding policy satisfies that threshold in expectation.</p>
+
+<h2>Constrained optimization approaches</h2>
+
+<p>The proposed experience reuse methods will be investigated in combination with different constrained reinforcement learning algorithms.</p>
+
+<h3>Lagrangian and primal-dual methods</h3>
+
+<p>A natural extension of conventional Lagrangian methods is to introduce a separate nonnegative Lagrange multiplier for each budget:</p>
+
+\[
+\max_\theta
+\min_{\lambda(\cdot)\geq 0}
+\mathbb{E}_{d\sim p}
+\left[
+J_r(\theta,d)
+-\lambda(d)(J_c(\theta,d)-d)
+\right].
+\]
+
+<p>Budget-specific multipliers allow constraints to be handled individually rather than allowing violations at one budget to be compensated by slack at another.</p>
+
+<p>The thesis will investigate budget-conditioned variants of on-policy algorithms such as PPO-Lagrangian, including budget-conditioned reward and cost critics and different multiplier parameterizations.</p>
+
+<h3>Off-policy actor-critic methods</h3>
+
+<p>Off-policy algorithms, such as Lagrangian extensions of Soft Actor-Critic (SAC), provide a natural alternative to trajectory-level importance sampling.</p>
+
+<p>Since the environment dynamics are shared across budgets, transitions stored in a replay buffer can be associated with alternative budget thresholds. For trajectory-independent relabeling, budget-conditioned reward and cost critics can be trained using the corresponding target policy.</p>
+
+<p>This approach may provide particularly efficient cross-budget experience reuse. However, state-action coverage, selection bias, and the reliability of expected cost estimates remain important considerations.</p>
+
+<h3>Trust-region methods</h3>
+
+<p>As an optional extension, trust-region-based approaches such as Constrained Policy Optimization may be investigated. Sharing policy parameters across budgets introduces potentially conflicting constraints on policy updates, while inaccurate off-policy estimates may distort the optimization problem.</p>
+
+<p>The Lagrangian on-policy and off-policy variants constitute the core deliverables of the thesis, while a full trust-region extension represents a stretch goal.</p>
+
+<h2>Research questions</h2>
+
+<ul>
+    <li>Can a single budget-conditioned policy approximate the achievable reward-cost frontier across a range of cost constraints?</li>
+    <li>To what extent can experience collected under one budget improve learning under other budgets?</li>
+    <li>When does cross-budget experience reuse reduce sample complexity, and when do distribution shift, estimation variance, and selection bias dominate?</li>
+    <li>How should alternative budgets be selected for hindsight relabeling?</li>
+    <li>How do different constrained optimization mechanisms respond to shared policy parameters and relabeled experience?</li>
+    <li>Can budget-conditioned policies generalize to previously unseen cost thresholds without additional training?</li>
+    <li>How reliably can constraint satisfaction be maintained across training and unseen budgets?</li>
+</ul>
+
+<h2>Tasks and experimental evaluation</h2>
+
+<ul>
+    <li>Review existing literature on constrained reinforcement learning, budget-conditioned policies, universal value function approximation, and hindsight experience reuse.</li>
+    <li>Implement fixed-budget baselines and establish exact reference solutions for small tabular CMDPs.</li>
+    <li>Develop a modular framework with a budget-conditioned actor, reward and cost critics, and budget-specific constraint enforcement.</li>
+    <li>Derive, implement, and validate cross-budget importance-sampling estimators.</li>
+    <li>Investigate independent and hindsight-based budget relabeling strategies.</li>
+    <li>Implement budget-conditioned PPO-Lagrangian and SAC-Lagrangian variants.</li>
+    <li>Optionally investigate trust-region-based constrained optimization methods.</li>
+    <li>Evaluate the proposed approaches on continuous-control benchmarks from Safety-Gymnasium, such as navigation and locomotion tasks.</li>
+    <li>Conduct ablation studies on critic conditioning, multiplier parameterization, relabeling distributions, and importance-weight clipping.</li>
+    <li>Investigate zero-shot interpolation and constraint satisfaction on held-out budgets.</li>
+</ul>
+
+<p>Performance will be evaluated across a dense grid of training and held-out budgets. The principal evaluation metrics are the expected cumulative reward, expected cumulative cost, and positive constraint violation:</p>
+
+\[
+v(d)=[J_c(\theta,d)-d]_+.
+\]
+
+<p>Comparisons will use matched total environment interactions, comparable hyperparameter tuning resources, and multiple random seeds. Computational overhead and per-budget environment interactions will additionally be considered.</p>
+
+<p>The central hypothesis is that shared policy parameters and budget-conditioned critics can exploit similarities between nearby budgets, leading to improved sample efficiency and useful interpolation to unseen cost thresholds.</p>
+
+<h2>Required skills</h2>
+
+<ul>
+    <li>Python</li>
+    <li>Fundamentals of machine learning and reinforcement learning</li>
+    <li>Mathematical foundations in probability, statistics, and optimization</li>
+    <li>Interest in mathematical derivations and experimental validation</li>
+</ul>
+
+<h2>Desirable skills</h2>
+
+<ul>
+    <li>Experience with PyTorch or comparable deep learning frameworks</li>
+    <li>Familiarity with policy-gradient and actor-critic methods</li>
+    <li>Knowledge of importance sampling and off-policy reinforcement learning</li>
+    <li>Familiarity with constrained optimization and Lagrangian methods</li>
+    <li>Interest in safe reinforcement learning</li>
+</ul>
+'''
