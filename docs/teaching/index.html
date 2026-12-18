@@ -5,6 +5,21 @@
 <title>Teaching – Machine Learning and Positioning Systems</title>
 <meta name="robots" content="max-image-preview:large">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- A downloaded copy also uses the lab's existing assets. On a server all paths stay relative. -->
+<script>
+if (location.protocol === 'file:') {
+  const localPreview = document.createElement('base');
+  localPreview.href = 'https://mlps-lab.de/teaching/';
+  document.head.append(localPreview);
+  document.addEventListener('DOMContentLoaded', () => {
+    // Keep the new artwork local when previewing the extracted files.
+    document.querySelectorAll('img[src^="./"]').forEach(img => {
+      img.src = new URL(img.getAttribute('src'), location.href).href;
+    });
+    document.querySelector('.skip-link').href = location.href.split('#')[0] + '#content';
+  });
+}
+</script>
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="stylesheet" href="../assets/css/teaching.css">
 
@@ -17,6 +32,181 @@
 <link rel="canonical" href="https://mlps-lab.de/teaching/">
 
 <script src="../assets/site.js" defer></script>
+<style>
+/* Teaching only. The original theme still controls the header and the page container. */
+#teaching {
+  /* UTN web palette, light green tints for the course card. */
+  --utn-green: #00ff46;
+  --utn-light: #effee8;
+  --utn-soft: #dafdc8;
+  --mlps-navy: #01245c;
+  --ink: var(--mlps-black, #000);
+  --secondary: #506257;
+  --green: var(--mlps-accent, #1df900);
+  --line: #dfe8df;
+  --inset: clamp(22px, 3vw, 32px);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#teaching :is(h1,h2,h3,dl,dt,dd) { margin: 0; color: inherit; }
+#teaching :is(h1,h2,h3) { font-weight: 700; line-height: 1.12; letter-spacing: -.042em; }
+#teaching .course-icon { flex: none; width: 1.25em; height: 1.25em; vertical-align: middle; }
+#teaching :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+/* Text links use the site's .entry-content rules, including the hover colour. */
+/* Application Guidelines button with the standard MLPS link underline. */
+#teaching a.materials {
+  display:inline-flex; align-items:center; justify-content:center; gap:.55em;
+  padding:4px 10px; min-height:30px; border:1px solid var(--mlps-black, #000);
+  border-radius:4px; background:transparent; color:var(--mlps-black, #000) !important;
+  font-size:.82rem; font-weight:600; line-height:1.4; text-align:center;
+  text-decoration:none; transition:background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+#teaching a.materials span { text-decoration:underline 2px var(--green); text-underline-offset:2px; }
+#teaching a.materials:hover, #teaching a.materials:focus {
+  background:var(--green); border-color:var(--green); color:#fff !important;
+}
+#teaching a.materials:focus-visible { outline:2px solid var(--mlps-black, #000); }
+#teaching a.materials:is(:hover,:focus) .course-icon { filter:invert(1); }
+#si-scroll-top img.si-icon { width:1rem; }
+#masthead a:hover > img.si-icon { filter:brightness(0) saturate(100%) invert(75%) sepia(100%) saturate(3500%) hue-rotate(70deg); }
+/* Each current course has its own illustration and teaching team. */
+#teaching .course {
+  background: linear-gradient(106deg, var(--utn-light) 0%, #e8ffde 55%, var(--utn-soft) 100%);
+  padding: 0 var(--inset); border-radius: 20px; overflow: hidden;
+}
+#teaching .course + .course { margin-top: 24px; }
+#teaching .overview {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas: "description illustration" "action illustration";
+  align-items: center; position: relative; padding: 22px 0 20px;
+}
+#teaching .description { grid-area: description; align-self: end; }
+#teaching .status, #teaching .facts, #teaching .facts span, #teaching .status strong {
+  display: flex; align-items: center; gap: .5em;
+}
+#teaching .status { flex-wrap: wrap; font-size: .9375rem; gap: .5em 1em; font-weight: 650; }
+#teaching .status strong { color: #155e2e; padding-right: 1em; border-right: 1px solid #a8cca0; }
+#teaching .status strong::before { content: ""; width: 9px; height: 9px; background: var(--utn-green); border-radius: 50%; }
+#teaching .course h1 { font-size: clamp(1.7rem,2.85vw,2.2rem); margin: 12px 0 14px; line-height: 1.18; text-wrap: balance; }
+#teaching .facts { flex-wrap: wrap; gap: 10px 20px; }
+#teaching .code { color: #365d43; font-family: inherit; font-size: .9375rem; line-height: 1.3; padding-left: 18px; border-left: 1px solid #afd5a5; }
+#teaching .overview .materials { grid-area: action; justify-self: start; align-self: start; margin-top: 16px; }
+#teaching .art {
+  grid-area: illustration; position: absolute; inset: 0 calc(-1 * var(--inset)) 0 -4%;
+  display: grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items: center; background: radial-gradient(#26964330 1px, transparent 1.25px) 0 0/17px 17px;
+  pointer-events: none;
+}
+#teaching .art img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+#teaching .team { display: grid; grid-template-columns: 45fr 55fr; gap: 28px; border-top: 1px solid #bddfb0; padding: 13px 0 16px; }
+#teaching dt { font-size: .875rem; font-weight: 650; color: var(--secondary); }
+#teaching .team dt { margin-bottom: 2px; }
+#teaching .team dd { font-size: 1rem; }
+
+/* One timeline marker per semester, one native disclosure per course. */
+#teaching .archive { margin-top: 28px; }
+#teaching .archive h2 { font-size: 1.65rem; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+/* Semester and first course share top padding, font metrics and line height,
+   even when the title wraps or the details are open. */
+#teaching .semester {
+  /* The summary and the expanded row share their column edges. */
+  --columns: minmax(0,1fr) max(12%,5.75rem) max(13%,6.5rem) 32px;
+  --pad: 10px;
+  --line-height: 1.5rem;
+  --mid: calc(var(--pad) + var(--line-height) / 2);
+  position:relative; display:grid; grid-template-columns:clamp(10rem,21%,15rem) minmax(0,1fr);
+  margin-left:14px; padding-left:22px;
+}
+#teaching .semester:not(:last-child)::before {
+  content:""; position:absolute; top:var(--mid); left:0; height:100%; width:2px; background:#bde6c1;
+}
+#teaching .semester::after {
+  content:""; position:absolute; left:-4px; top:calc(var(--mid) - 5px);
+  width:10px; height:10px; border:2px solid #19a13c; background:white;
+  box-shadow:0 0 0 3px white; border-radius:50%;
+}
+#teaching .semester + .semester, #teaching details + details { border-top:1px solid var(--line); }
+#teaching .semester h3, #teaching summary strong {
+  font-family:inherit; font-size:1rem; font-weight:650; line-height:var(--line-height); letter-spacing:-.015em;
+}
+#teaching .semester h3 { padding:var(--pad) 10px 0 0; color:var(--mlps-navy); }
+#teaching details { margin:0; padding:0; min-width:0; }
+#teaching summary {
+  display:grid; grid-template-columns:var(--columns); align-items:start;
+  gap:10px; padding:var(--pad) 0; cursor:pointer; list-style:none; line-height:var(--line-height);
+}
+#teaching summary::-webkit-details-marker { display:none; }
+#teaching summary:hover { background:#f3fbf2; }
+#teaching .uni {
+  justify-self:start; min-width:3.3rem; text-align:center; color:#354052; background:#edf0f4;
+  font-size:.875rem; font-weight:650; padding:0 8px; border-radius:5px;
+}
+#teaching .fau { background:#e2edfb; color:#04316a; }
+#teaching .lmu { background:#def4e7; color:#00662d; }
+#teaching .credits { color:var(--secondary); font-size:.94rem; white-space:nowrap; }
+#teaching summary::after {
+  content:""; width:16px; height:16px; justify-self:center; margin-top:calc(var(--line-height) / 2 - 8px);
+  background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,
+             linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;
+}
+#teaching details[open] summary::after { background-size:100% 2px,0 0; }
+#teaching .expanded {
+  display:grid; grid-template-columns:var(--columns); column-gap:10px;
+  align-items:end; padding:0 0 14px; font-size:.94rem;
+}
+#teaching .expanded > div { min-width:0; }
+#teaching .expanded .materials {
+  /* Align with the university tag and the visible edge of the 16px toggle. */
+  grid-column:2 / -1; justify-self:stretch; align-self:end;
+  margin:0 8px 0 0; padding:4px 6px; min-height:30px;
+}
+#teaching .expanded .facts { color:var(--secondary); margin-bottom:6px; }
+#teaching .expanded dl { display:grid; grid-template-columns:auto 1fr; gap:2px 16px; align-items:baseline; }
+
+@media (max-width: 960px) {
+  #teaching .overview { grid-template-columns: 57% 43%; }
+  #teaching .facts { gap:10px 14px; }
+  #teaching .expanded dl { grid-template-columns:1fr; gap:0; }
+  #teaching .expanded dd + dt { margin-top:5px; }
+  #teaching .team { grid-template-columns: 1fr 1.15fr; }
+}
+@media (max-width: 760px) {
+  #teaching { --inset: clamp(16px,5vw,28px); }
+  #teaching .course { border-radius:16px; }
+  #teaching .overview { grid-template-columns: minmax(0,1fr); grid-template-areas:"description" "illustration" "action"; padding:16px 0; }
+  #teaching .course h1 { font-size:clamp(1.3rem,5.6vw,1.9rem); margin:10px 0; }
+  #teaching .art { position:static; height:clamp(110px,34vw,165px); margin:4px 0; grid-template-rows:100%; grid-template-columns:100%; }
+  #teaching .overview .materials { margin-top:0; justify-self:stretch; }
+  #teaching .team { grid-template-columns:1fr; padding:12px 0 16px; gap:8px; }
+  #teaching .team dd { font-size:1rem; }
+  #teaching .archive { margin-top:22px; }
+  #teaching .archive h2 { font-size:1.45rem; padding-bottom:10px; }
+  #teaching .semester { grid-template-columns:8rem minmax(0,1fr); padding-left:15px; }
+  #teaching .semester h3, #teaching summary strong { font-size:.94rem; }
+  #teaching summary { grid-template-columns:auto minmax(0,1fr) 24px; gap:5px 8px; }
+  #teaching summary strong { grid-column:1/3; }
+  #teaching summary::after { grid-area:1/3/3/4; }
+  #teaching .expanded { grid-template-columns:minmax(0,1fr); row-gap:10px; padding:0 4px 12px 0; }
+  #teaching .expanded .materials { grid-column:1; margin:0; }
+  #teaching .expanded .materials, #teaching .overview .materials { width:100%; min-height:30px; }
+}
+@media (max-width: 520px) {
+  #teaching .semester { margin-left:10px; grid-template-columns:4.7rem minmax(0,1fr); padding-left:12px; --line-height:1.35rem; }
+  #teaching .semester h3, #teaching summary strong { font-size:.9rem; }
+  #teaching summary { grid-template-columns:auto minmax(0,1fr) 18px; column-gap:5px; }
+  #teaching .uni { font-size:.78rem; min-width:2.6rem; padding:0 4px; }
+  #teaching .credits { font-size:.81rem; }
+  #teaching .expanded { padding-right:1px; }
+  #teaching .expanded .materials { padding:4px 2px; gap:5px; font-size:.82rem; }
+  #teaching .expanded .materials .course-icon { display:none; }
+  #teaching .status { font-size:.875rem; gap:4px 12px; }
+  #teaching .status strong { padding:0; border:0; }
+  #teaching .facts { font-size:.9rem; }
+  #teaching .code { flex-basis:100%; border:0; padding:0; font-size:.875rem; }
+  #teaching a.materials { padding-inline:8px; }
+}
+</style>
 </head>
 <body class="wp-singular page-template-default page page-id-4240 wp-custom-logo wp-embed-responsive wp-theme-sinatra sinatra-topbar__separators-regular sinatra-layout__fw-contained sinatra-header-layout-1 sinatra-menu-animation-underline sinatra-header__separators-none si-page-title-align-left sinatra-no-sidebar entry-media-hover-style-1 si-input-supported validate-comment-form si-menu-accessibility si-sticky-header">
 
@@ -40,7 +230,7 @@
 <li id="menu-item-3074" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3074"><a href="../team/"><span>Team</span></a></li>
 <li id="menu-item-2970" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2970"><a href="../publications/"><span>Publications</span></a></li>
 <li id="menu-item-4103" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-4103" aria-haspopup="true">
-<a href="../research/"><span>Research</span><svg class="si-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewbox="0 0 32 32"><path d="M24.958 10.483c-0.534-0.534-1.335-0.534-1.868 0l-7.074 7.074-7.074-7.074c-0.534-0.534-1.335-0.534-1.868 0s-0.534 1.335 0 1.868l8.008 8.008c0.267 0.267 0.667 0.4 0.934 0.4s0.667-0.133 0.934-0.4l8.008-8.008c0.534-0.534 0.534-1.335 0-1.868z"></path></svg></a>
+<a href="../research/"><span>Research</span><img class="si-icon" src="./down.svg" alt=""></a>
 <ul class="sub-menu">
 	<li id="menu-item-3499" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3499"><a href="../research/research-projects.html"><span>Research Projects</span></a></li>
 	<li id="menu-item-3472" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3472"><a href="../research/datasets/"><span>Datasets</span></a></li>
@@ -62,7 +252,9 @@
 </div>
 </div>
 <div id="si-sticky-placeholder"></div>
-</div></header><div id="main" class="site-main">
+</div></header>
+
+<div id="main" class="site-main">
 
 <div class="si-container">
 
@@ -73,187 +265,188 @@
 <article id="post-4240" class="post-4240 page type-page status-publish hentry" itemscope="" itemtype="https://schema.org/CreativeWork">
 
 <div class="entry-content si-entry">
-	
-<h2 class="wp-block-heading">Current</h2>
+<div id="teaching">
 
-<table style="width: 100%; border-collapse: collapse; border-style: ridge; border-color: #000000;" border="2px" cellpadding="6px">
-<tbody>
-<tr>
-<td style="width: 100%;" colspan="2">
-<span style="font-size: x-large;"><a href="reinforcement-learning-utn2026.html">Introduction to Reinforcement Learning (W26M-RELAD)</a></span> <br><strong style="font-family: inherit; font-size: inherit;">University of Technology Nuremberg (UTN)</strong>
-</td>
-</tr>
-<tr>
-<td style="width: 11.089866%;"><strong>Info:</strong></td>
-<td style="width: 88.910134%;">Winter Term 2026; 4 SWS; 6 ECTS</td>
-</tr>
-<tr>
-<td style="width: 11.089866%;"><strong>Lecturer:</strong></td>
-<td style="width: 88.910134%;">
-<a href="../team/christopher-mutschler/">Christopher Mutschler</a>, <a href="https://www.cvernade.com/">Claire Vernade</a>
-</td>
-</tr>
-<tr>
-<td style="width: 11.089866%;"><strong>TAs:</strong></td>
-<td style="width: 88.910134%;">
-<a href="https://gdesideri.github.io/">Gloria Desideri</a>, <a href="https://avrohr.com/">Alexander von Rohr</a>, <a href="../team/alexander-mattick/">Alexander Mattick</a>
-</td>
-</tr>
-</tbody>
-</table>
+  <!-- Current courses: repeat the whole section for each additional course. -->
+  <section class="course" aria-labelledby="utn-2026">
+    <div class="overview">
+      <div class="description">
+        <div class="status"><strong>Current course</strong><span>Winter Term 2026</span></div>
+        <h1 id="utn-2026"><a href="reinforcement-learning-utn2026.html">Introduction to Reinforcement Learning</a></h1>
+        <div class="facts">
+          <span title="University of Technology Nuremberg"><img class="course-icon" src="./school.svg" alt=""> UTN</span>
+          <span><img class="course-icon" src="./cap.svg" alt=""> 6 ECTS</span>
+          <span><img class="course-icon" src="./clock.svg" alt=""> 4 SWS</span>
+          <span class="code">W26M-RELAD</span>
+        </div>
+      </div>
+      <div class="art"><img alt="" width="530" height="308" src="./gridworld.svg"></div>
+      <a class="materials" href="reinforcement-learning-utn2026.html"><img class="course-icon" src="./book.svg" alt=""> <span>Course page &amp; materials</span></a>
+    </div>
+    <dl class="team">
+      <div><dt>Lecturers</dt><dd><a href="../team/christopher-mutschler/">Christopher Mutschler</a>, <a href="https://www.cvernade.com/">Claire Vernade</a></dd></div>
+      <div><dt>Teaching assistants</dt><dd><a href="https://gdesideri.github.io/">Gloria Desideri</a>, <a href="https://avrohr.com/">Alexander von Rohr</a>, <a href="../team/alexander-mattick/">Alexander Mattick</a></dd></div>
+    </dl>
+  </section>
 
-<h2 class="wp-block-heading">Archive</h2>
+  <section class="archive" aria-labelledby="course-archive">
+    <h2 id="course-archive">Course archive</h2>
+    <!-- Newest semester first. Add one details element per course in alphabetical order. -->
 
-<table style="width: 100%; border-collapse: collapse; border-style: ridge; border-color: #000000;" border="2px" cellpadding="6px">
-<tbody>
-<tr>
-<td style="width: 100%;" colspan="2">
-<span style="font-size: x-large;"><a href="reinforcement-learning-fau2025.html">Reinforcement Learning (93185)</a></span> <br><strong style="font-family: inherit; font-size: inherit;">Friedrich-Alexander-University Erlangen-Nürnberg (FAU)</strong>
-</td>
-</tr>
-<tr>
-<td style="width: 11.089866%;"><strong>Info:</strong></td>
-<td style="width: 88.910134%;">Summer Term 2025; 4 SWS; 5 ECTS</td>
-</tr>
-<tr>
-<td style="width: 11.089866%;"><strong>Lecturer:</strong></td>
-<td style="width: 88.910134%;"><a href="../team/christopher-mutschler/">Christopher Mutschler</a></td>
-</tr>
-<tr>
-<td style="width: 11.089866%;"><strong>TAs:</strong></td>
-<td style="width: 88.910134%;">
-<a href="../team/alexander-mattick/">Alexander Mattick,</a> <a href="../team/nico-meyer/">Nico Meyer</a>
-</td>
-</tr>
-</tbody>
-</table>
+    <section class="semester" aria-labelledby="summer-2025">
+      <h3 id="summer-2025">Summer 2025</h3>
+      <div>
+        <details>
+          <summary>
+            <strong>Reinforcement Learning</strong>
+            <span class="uni fau" title="Friedrich-Alexander-Universität Erlangen-Nürnberg">FAU</span>
+            <span class="credits">5 ECTS</span>
+          </summary>
+          <div class="expanded">
+            <div>
+              <div class="facts"><span><img class="course-icon" src="./clock.svg" alt=""> 4 SWS</span><span class="code">Course ID 93185</span></div>
+              <dl>
+                <dt>Lecturer</dt><dd><a href="../team/christopher-mutschler/">Christopher Mutschler</a></dd>
+              <dt>Teaching assistants</dt><dd><a href="../team/alexander-mattick/">Alexander Mattick</a>, <a href="../team/nico-meyer/">Nico Meyer</a></dd>
+              </dl>
+            </div>
+            <a class="materials" href="reinforcement-learning-fau2025.html"><img class="course-icon" src="./book.svg" alt=""> <span>Course page &amp; materials</span></a>
+          </div>
+        </details>
+      </div>
+    </section>
 
-<table style="width: 100%; border-collapse: collapse; border-style: ridge; border-color: #000000;" border="2px" cellpadding="6px">
-<tbody>
-<tr>
-<td style="width: 100%;" colspan="2">
-<span style="font-size: x-large;"><a href="reinforcement-learning-fau2024.html">Reinforcement Learning (93185)</a></span> <br><strong style="font-family: inherit; font-size: inherit;">Friedrich-Alexander-University Erlangen-Nürnberg (FAU)</strong>
-</td>
-</tr>
-<tr>
-<td style="width: 11.089866%;"><strong>Info:</strong></td>
-<td style="width: 88.910134%;">Summer Term 2024; 4 SWS; 5 ECTS</td>
-</tr>
-<tr>
-<td style="width: 11.089866%;"><strong>Lecturer:</strong></td>
-<td style="width: 88.910134%;"><a href="../team/christopher-mutschler/">Christopher Mutschler</a></td>
-</tr>
-<tr>
-<td style="width: 11.089866%;"><strong>TAs:</strong></td>
-<td style="width: 88.910134%;">
-<a href="../team/alexander-mattick/">Alexander Mattick</a>, <a href="../team/nico-meyer/">Nico Meyer</a>
-</td>
-</tr>
-</tbody>
-</table>
+    <section class="semester" aria-labelledby="summer-2024">
+      <h3 id="summer-2024">Summer 2024</h3>
+      <div>
+        <details>
+          <summary>
+            <strong>Reinforcement Learning</strong>
+            <span class="uni fau" title="Friedrich-Alexander-Universität Erlangen-Nürnberg">FAU</span>
+            <span class="credits">5 ECTS</span>
+          </summary>
+          <div class="expanded">
+            <div>
+              <div class="facts"><span><img class="course-icon" src="./clock.svg" alt=""> 4 SWS</span><span class="code">Course ID 93185</span></div>
+              <dl>
+                <dt>Lecturer</dt><dd><a href="../team/christopher-mutschler/">Christopher Mutschler</a></dd>
+              <dt>Teaching assistants</dt><dd><a href="../team/alexander-mattick/">Alexander Mattick</a>, <a href="../team/nico-meyer/">Nico Meyer</a></dd>
+              </dl>
+            </div>
+            <a class="materials" href="reinforcement-learning-fau2024.html"><img class="course-icon" src="./book.svg" alt=""> <span>Course page &amp; materials</span></a>
+          </div>
+        </details>
+      </div>
+    </section>
 
-<table style="width: 100%; border-collapse: collapse; border-style: ridge; border-color: #000000; height: 132px;" border="2px" cellpadding="6px">
-<tbody>
-<tr style="height: 60px;">
-<td style="width: 100%; height: 60px;" colspan="2">
-<span style="font-size: x-large;"><a href="reinforcement-learning-fau2023.html">Reinforcement Learning (93185)</a></span> <br><strong style="font-family: inherit; font-size: inherit;">Friedrich-Alexander-University Erlangen-Nürnberg (FAU)</strong>
-</td>
-</tr>
-<tr style="height: 24px;">
-<td style="width: 11.089866%; height: 24px;"><strong>Info:</strong></td>
-<td style="width: 88.910134%; height: 24px;">Summer Term 2023; 4 SWS; 5 ECTS</td>
-</tr>
-<tr style="height: 24px;">
-<td style="width: 11.089866%; height: 24px;"><strong>Lecturer:</strong></td>
-<td style="width: 88.910134%; height: 24px;"><a href="../team/christopher-mutschler/">Christopher Mutschler</a></td>
-</tr>
-<tr style="height: 24px;">
-<td style="width: 11.089866%; height: 24px;"><strong>TAs:</strong></td>
-<td style="width: 88.910134%; height: 24px;">Sebastian Rietsch, <a href="../team/nico-meyer/">Nico Meyer</a>
-</td>
-</tr>
-</tbody>
-</table>
+    <section class="semester" aria-labelledby="summer-2023">
+      <h3 id="summer-2023">Summer 2023</h3>
+      <div>
+        <details>
+          <summary>
+            <strong>Reinforcement Learning</strong>
+            <span class="uni fau" title="Friedrich-Alexander-Universität Erlangen-Nürnberg">FAU</span>
+            <span class="credits">5 ECTS</span>
+          </summary>
+          <div class="expanded">
+            <div>
+              <div class="facts"><span><img class="course-icon" src="./clock.svg" alt=""> 4 SWS</span><span class="code">Course ID 93185</span></div>
+              <dl>
+                <dt>Lecturer</dt><dd><a href="../team/christopher-mutschler/">Christopher Mutschler</a></dd>
+              <dt>Teaching assistants</dt><dd>Sebastian Rietsch, <a href="../team/nico-meyer/">Nico Meyer</a></dd>
+              </dl>
+            </div>
+            <a class="materials" href="reinforcement-learning-fau2023.html"><img class="course-icon" src="./book.svg" alt=""> <span>Course page &amp; materials</span></a>
+          </div>
+        </details>
+      </div>
+    </section>
 
-<table style="width: 100%; border-collapse: collapse; border-style: ridge; border-color: #000000;" border="2px" cellpadding="6px">
-<tbody>
-<tr>
-<td style="width: 100%;" colspan="2">
-<span style="font-size: x-large;"><a href="reinforcement-learning-fau2022.html">Reinforcement Learning (93185)</a></span> <br><strong style="font-family: inherit; font-size: inherit;">Friedrich-Alexander-University Erlangen-Nürnberg (FAU)</strong>
-</td>
-</tr>
-<tr>
-<td style="width: 11.089866%;"><strong>Info:</strong></td>
-<td style="width: 88.910134%;">Summer Term 2022; 4 SWS; 5 ECTS</td>
-</tr>
-<tr>
-<td style="width: 11.089866%;"><strong>Lecturer:</strong></td>
-<td style="width: 88.910134%;"><a href="../team/christopher-mutschler/">Christopher Mutschler</a></td>
-</tr>
-<tr>
-<td style="width: 11.089866%;"><strong>TAs:</strong></td>
-<td style="width: 88.910134%;">Sebastian Rietsch</td>
-</tr>
-</tbody>
-</table>
+    <section class="semester" aria-labelledby="summer-2022">
+      <h3 id="summer-2022">Summer 2022</h3>
+      <div>
+        <details>
+          <summary>
+            <strong>Reinforcement Learning</strong>
+            <span class="uni fau" title="Friedrich-Alexander-Universität Erlangen-Nürnberg">FAU</span>
+            <span class="credits">5 ECTS</span>
+          </summary>
+          <div class="expanded">
+            <div>
+              <div class="facts"><span><img class="course-icon" src="./clock.svg" alt=""> 4 SWS</span><span class="code">Course ID 93185</span></div>
+              <dl>
+                <dt>Lecturer</dt><dd><a href="../team/christopher-mutschler/">Christopher Mutschler</a></dd>
+              <dt>Teaching assistant</dt><dd>Sebastian Rietsch</dd>
+              </dl>
+            </div>
+            <a class="materials" href="reinforcement-learning-fau2022.html"><img class="course-icon" src="./book.svg" alt=""> <span>Course page &amp; materials</span></a>
+          </div>
+        </details>
+      </div>
+    </section>
 
-<table style="width: 100%; border-collapse: collapse; border-style: ridge; border-color: #000000;" border="2px" cellpadding="6px">
-<tbody>
-<tr>
-<td style="width: 100%;" colspan="2">
-<span style="font-size: x-large;"><a href="reinforcement-learning-fau2021.html">Reinforcement Learning (93185)</a></span> <br><strong style="font-family: inherit; font-size: inherit;">Friedrich-Alexander-University Erlangen-Nürnberg (FAU)</strong>
-</td>
-</tr>
-<tr>
-<td style="width: 11.089866%;"><strong>Info:</strong></td>
-<td style="width: 88.910134%;">Summer Term 2021; 4 SWS; 5 ECTS</td>
-</tr>
-<tr>
-<td style="width: 11.089866%;"><strong>Lecturer:</strong></td>
-<td style="width: 88.910134%;"><a href="../team/christopher-mutschler/">Christopher Mutschler</a></td>
-</tr>
-<tr>
-<td style="width: 11.089866%;"><strong>TAs:</strong></td>
-<td style="width: 88.910134%;">Lukas Schmidt, Sebatian Rietsch</td>
-</tr>
-</tbody>
-</table>
+    <section class="semester" aria-labelledby="summer-2021">
+      <h3 id="summer-2021">Summer 2021</h3>
+      <div>
+        <details>
+          <summary>
+            <strong>Reinforcement Learning</strong>
+            <span class="uni fau" title="Friedrich-Alexander-Universität Erlangen-Nürnberg">FAU</span>
+            <span class="credits">5 ECTS</span>
+          </summary>
+          <div class="expanded">
+            <div>
+              <div class="facts"><span><img class="course-icon" src="./clock.svg" alt=""> 4 SWS</span><span class="code">Course ID 93185</span></div>
+              <dl>
+                <dt>Lecturer</dt><dd><a href="../team/christopher-mutschler/">Christopher Mutschler</a></dd>
+              <dt>Teaching assistants</dt><dd>Lukas Schmidt, Sebastian Rietsch</dd>
+              </dl>
+            </div>
+            <a class="materials" href="reinforcement-learning-fau2021.html"><img class="course-icon" src="./book.svg" alt=""> <span>Course page &amp; materials</span></a>
+          </div>
+        </details>
+      </div>
+    </section>
 
-<table style="width: 100%; border-collapse: collapse; border-style: ridge; border-color: #000000; height: 132px;" border="2px" cellpadding="6px">
-<tbody>
-<tr style="height: 60px;">
-<td style="width: 100%; height: 60px;" colspan="2">
-<span style="font-size: x-large;"><a href="reinforcement-learning-lmu2020.html">Reinforcement Learning</a></span><br><strong style="font-family: inherit; font-size: inherit;">Ludwig-Maximilians-Universtität München (LMU)</strong>
-</td>
-</tr>
-<tr style="height: 24px;">
-<td style="width: 11.089866%; height: 24px;"><strong>Info:</strong></td>
-<td style="width: 88.910134%; height: 24px;">Summer Term 2020; 4 SWS; 5 ECTS</td>
-</tr>
-<tr style="height: 24px;">
-<td style="width: 11.089866%; height: 24px;"><strong>Lecturer:</strong></td>
-<td style="width: 88.910134%; height: 24px;"><a href="../team/christopher-mutschler/">Christopher Mutschler</a></td>
-</tr>
-</tbody>
-</table>
-
-<table style="width: 100%; border-collapse: collapse; border-style: ridge; border-color: #000000; height: 132px;" border="2px" cellpadding="6px">
-<tbody>
-<tr style="height: 60px;">
-<td style="width: 100%; height: 60px;" colspan="2">
-<span style="font-size: x-large;"><a href="datafest-tool-tracking-with-machine-learning.html">Data Fest: Tool Tracking with Machine Learning</a></span><br><strong style="font-family: inherit; font-size: inherit;">Ludwig-Maximilians-Universtität München (LMU)</strong>
-</td>
-</tr>
-<tr style="height: 24px;">
-<td style="width: 11.089866%; height: 24px;"><strong>Info:</strong></td>
-<td style="width: 88.910134%; height: 24px;">Summer Term 2020; 4 SWS; 5 ECTS</td>
-</tr>
-<tr style="height: 24px;">
-<td style="width: 11.089866%; height: 24px;"><strong>Lecturer:</strong></td>
-<td style="width: 88.910134%; height: 24px;"><a href="../team/christopher-mutschler/">Christopher Mutschler</a></td>
-</tr>
-</tbody>
-</table>
+    <section class="semester" aria-labelledby="summer-2020">
+      <h3 id="summer-2020">Summer 2020</h3>
+      <div>
+        <details>
+          <summary>
+            <strong>Data Fest: Tool Tracking with Machine Learning</strong>
+            <span class="uni lmu" title="Ludwig-Maximilians-Universität München">LMU</span>
+            <span class="credits">5 ECTS</span>
+          </summary>
+          <div class="expanded">
+            <div>
+              <div class="facts"><span><img class="course-icon" src="./clock.svg" alt=""> 4 SWS</span></div>
+              <dl>
+                <dt>Lecturer</dt><dd><a href="../team/christopher-mutschler/">Christopher Mutschler</a></dd>
+              </dl>
+            </div>
+            <a class="materials" href="datafest-tool-tracking-with-machine-learning.html"><img class="course-icon" src="./book.svg" alt=""> <span>Course page &amp; materials</span></a>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <strong>Reinforcement Learning</strong>
+            <span class="uni lmu" title="Ludwig-Maximilians-Universität München">LMU</span>
+            <span class="credits">5 ECTS</span>
+          </summary>
+          <div class="expanded">
+            <div>
+              <div class="facts"><span><img class="course-icon" src="./clock.svg" alt=""> 4 SWS</span></div>
+              <dl>
+                <dt>Lecturer</dt><dd><a href="../team/christopher-mutschler/">Christopher Mutschler</a></dd>
+              </dl>
+            </div>
+            <a class="materials" href="reinforcement-learning-lmu2020.html"><img class="course-icon" src="./book.svg" alt=""> <span>Course page &amp; materials</span></a>
+          </div>
+        </details>
+      </div>
+    </section>
+  </section>
+</div>
 </div></article></main>
 </div>
 </div>
@@ -261,7 +454,7 @@
 </div>
 <a href="#" id="si-scroll-top" class="si-smooth-scroll" title="Scroll to Top">
 	<span class="si-scroll-icon" aria-hidden="true">
-		<svg class="si-icon top-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewbox="0 0 32 32"><path d="M24.958 18.491l-8.008-8.008c-0.534-0.534-1.335-0.534-1.868 0l-8.008 8.008c-0.534 0.534-0.534 1.335 0 1.868s1.335 0.534 1.868 0l7.074-7.074 7.074 7.074c0.267 0.267 0.667 0.4 0.934 0.4s0.667-0.133 0.934-0.4c0.534-0.534 0.534-1.335 0-1.868z"></path></svg>		<svg class="si-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewbox="0 0 32 32"><path d="M24.958 18.491l-8.008-8.008c-0.534-0.534-1.335-0.534-1.868 0l-8.008 8.008c-0.534 0.534-0.534 1.335 0 1.868s1.335 0.534 1.868 0l7.074-7.074 7.074 7.074c0.267 0.267 0.667 0.4 0.934 0.4s0.667-0.133 0.934-0.4c0.534-0.534 0.534-1.335 0-1.868z"></path></svg>	</span>
+		<img class="si-icon top-icon" src="./up.svg" alt="">		<img class="si-icon" src="./up.svg" alt="">	</span>
 	<span class="screen-reader-text">Scroll to Top</span>
 </a>
 
