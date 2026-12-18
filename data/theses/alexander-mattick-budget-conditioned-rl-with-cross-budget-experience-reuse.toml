@@ -24,54 +24,44 @@ body_html = '''
 
 <p>This thesis investigates a single budget-conditioned policy that can adapt its behavior to different cost bounds without retraining:</p>
 
-\[
-\pi_{\theta,d}(a\mid s)
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mrow><mi>θ</mi><mo>,</mo><mi>d</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>∣</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>π</mi><mi>θ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>∣</mo><mi>s</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>d</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>d</mi><mo>min</mo></msub><mo>,</mo><msub><mi>d</mi><mo>max</mo></msub><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\pi_{\theta,d}(a\mid s)
 =\pi_\theta(a\mid s,d),
 \qquad
-d\in[d_{\min},d_{\max}].
-\]
+d\in[d_{\min},d_{\max}].</annotation></semantics></math>
 
 <p>The environment dynamics, reward function, and cost function are shared across budgets. Only the constraint threshold varies between episodes.</p>
 
 <p>In contrast to budgeted Markov decision processes (BMDPs), the policy does not choose or update its budget during a trajectory. The budget represents an externally specified bound on expected cumulative cost rather than a remaining allowance that is decremented at each step.</p>
 
-<p>For a trajectory \(\tau\), define the discounted cumulative reward and cost as</p>
+<p>For a trajectory <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>, define the discounted cumulative reward and cost as</p>
 
-\[
-G_x(\tau)
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>H</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mi>γ</mi><mi>t</mi></msup><msub><mi>x</mi><mi>t</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>x</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>r</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">G_x(\tau)
 =\sum_{t=0}^{H-1}\gamma^t x_t,
-\qquad x\in\{r,c\},
-\]
+\qquad x\in\{r,c\},</annotation></semantics></math>
 
 <p>with corresponding expected returns</p>
 
-\[
-J_x(\theta,d)
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>𝔼</mi><mrow><mi>τ</mi><mo>∼</mo><msub><mi>π</mi><mrow><mi>θ</mi><mo>,</mo><mi>d</mi></mrow></msub></mrow></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>G</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">J_x(\theta,d)
 =\mathbb{E}_{\tau\sim\pi_{\theta,d}}
-[G_x(\tau)].
-\]
+[G_x(\tau)].</annotation></semantics></math>
 
-<p>Given a training distribution \(p(d)\) over budgets, the objective is to learn a shared policy parameterization that solves the constrained optimization problem for each budget:</p>
+<p>Given a training distribution <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(d)</annotation></semantics></math> over budgets, the objective is to learn a shared policy parameterization that solves the constrained optimization problem for each budget:</p>
 
-\[
-\begin{aligned}
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><munder><mo>max</mo><mi>θ</mi></munder><mspace width="1.0em"></mspace></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>𝔼</mi><mrow><mi>d</mi><mo>∼</mo><mi>p</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>J</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mtext mathvariant="normal">s.t.</mtext><mspace width="1.0em"></mspace></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>J</mi><mi>c</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>d</mi><mo>,</mo><mspace width="2.0em"></mspace><mo>∀</mo><mi>d</mi><mo>∈</mo><mi>𝒟</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
 \max_\theta\quad
-&\mathbb{E}_{d\sim p}[J_r(\theta,d)]\\
+&amp;\mathbb{E}_{d\sim p}[J_r(\theta,d)]\\
 \text{s.t.}\quad
-&J_c(\theta,d)\leq d,
+&amp;J_c(\theta,d)\leq d,
 \qquad \forall d\in\mathcal{D}.
-\end{aligned}
-\]
+\end{aligned}</annotation></semantics></math>
 
 <p>Importantly, the cost constraint must be satisfied individually for each budget rather than merely on average across budgets.</p>
 
 <p>For independently and exactly optimized CMDPs, the feasible policy sets are nested as the budget increases. Consequently, the optimal achievable reward is nondecreasing:</p>
 
-\[
-d_1\leq d_2
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub><mo>≤</mo><msub><mi>d</mi><mn>2</mn></msub><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><msubsup><mi>J</mi><mi>r</mi><mo>*</mo></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msubsup><mi>J</mi><mi>r</mi><mo>*</mo></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">d_1\leq d_2
 \quad\Longrightarrow\quad
-J_r^*(d_1)\leq J_r^*(d_2).
-\]
+J_r^*(d_1)\leq J_r^*(d_2).</annotation></semantics></math>
 
 <p>A neural policy with shared parameters does not automatically exhibit this property. The objective is therefore not only to satisfy individual cost constraints but also to approximate the achievable reward-cost frontier across the entire budget range.</p>
 
@@ -79,37 +69,31 @@ J_r^*(d_1)\leq J_r^*(d_2).
 
 <p>Budget-conditioned policies have already been investigated in existing research, for example through Constraint-Conditioned Policy Optimization (CCPO). The central contribution of this thesis is therefore not budget conditioning itself, but the investigation of how experience collected under one budget can be reused to optimize policies under other budgets.</p>
 
-<p>A trajectory collected under budget \(d_1\) consists of transitions that are also possible under another budget \(d_2\), because the environment dynamics, rewards, and costs are independent of the budget. Such a trajectory can therefore be relabeled with an alternative budget without changing its observed rewards or costs.</p>
+<p>A trajectory collected under budget <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mn>1</mn></msub><annotation encoding="application/x-tex">d_1</annotation></semantics></math> consists of transitions that are also possible under another budget <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mn>2</mn></msub><annotation encoding="application/x-tex">d_2</annotation></semantics></math>, because the environment dynamics, rewards, and costs are independent of the budget. Such a trajectory can therefore be relabeled with an alternative budget without changing its observed rewards or costs.</p>
 
 <p>However, the trajectory distribution depends on the budget through the behavior policy. Treating relabeled trajectories as on-policy data would generally introduce bias.</p>
 
-<p>Let \(\mu(a\mid s,d_1)\) denote the actual behavior policy at the time of data collection. For a target budget \(d_2\), the per-action importance ratio is given by</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>∣</mo><mi>s</mi><mo>,</mo><msub><mi>d</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mu(a\mid s,d_1)</annotation></semantics></math> denote the actual behavior policy at the time of data collection. For a target budget <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mn>2</mn></msub><annotation encoding="application/x-tex">d_2</annotation></semantics></math>, the per-action importance ratio is given by</p>
 
-\[
-w_t(d_1,d_2)
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><msub><mi>d</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>π</mi><mi>θ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>s</mi><mi>t</mi></msub><mo>,</mo><msub><mi>d</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>s</mi><mi>t</mi></msub><mo>,</mo><msub><mi>d</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">w_t(d_1,d_2)
 =
 \frac{\pi_\theta(a_t\mid s_t,d_2)}
-{\mu(a_t\mid s_t,d_1)}.
-\]
+{\mu(a_t\mid s_t,d_1)}.</annotation></semantics></math>
 
 <p>The corresponding trajectory-level importance weight is</p>
 
-\[
-W(\tau;d_1,d_2)
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo>;</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><msub><mi>d</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∏</mo><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>H</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>w</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><msub><mi>d</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">W(\tau;d_1,d_2)
 =
-\prod_{t=0}^{H-1}w_t(d_1,d_2).
-\]
+\prod_{t=0}^{H-1}w_t(d_1,d_2).</annotation></semantics></math>
 
 <p>Provided that the behavior policy has sufficient support to cover the target trajectory distribution, the expected reward and cost under the target budget can be estimated using trajectories collected under the original budget:</p>
 
-\[
-J_x(\theta,d_2)
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>,</mo><msub><mi>d</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>𝔼</mi><mrow><mi>τ</mi><mo>∼</mo><msub><mi>μ</mi><msub><mi>d</mi><mn>1</mn></msub></msub></mrow></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo>;</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><msub><mi>d</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>G</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">J_x(\theta,d_2)
 =
 \mathbb{E}_{\tau\sim\mu_{d_1}}
 \left[
 W(\tau;d_1,d_2)G_x(\tau)
-\right].
-\]
+\right].</annotation></semantics></math>
 
 <p>This establishes a mathematical foundation for cross-budget experience reuse. Importantly, the importance ratio must use the recorded behavior policy probabilities, including the policy version at collection time, rather than the current policy evaluated at the original budget.</p>
 
@@ -123,23 +107,19 @@ W(\tau;d_1,d_2)G_x(\tau)
 
 <p>The central idea is to select alternative budgets based on the observed cumulative cost of a trajectory:</p>
 
-\[
-d_2\sim q(d_2\mid\tau,d_1).
-\]
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>2</mn></msub><mo>∼</mo><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mn>2</mn></msub><mo>∣</mo><mi>τ</mi><mo>,</mo><msub><mi>d</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">d_2\sim q(d_2\mid\tau,d_1).</annotation></semantics></math>
 
-<p>For example, target budgets can be selected near the observed cumulative cost \(G_c(\tau)\), providing potentially informative training examples close to the constraint boundary, including both feasible and violating rollouts.</p>
+<p>For example, target budgets can be selected near the observed cumulative cost <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>c</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G_c(\tau)</annotation></semantics></math>, providing potentially informative training examples close to the constraint boundary, including both feasible and violating rollouts.</p>
 
 <p>Unlike conventional hindsight goal relabeling, the underlying reward and cost signals do not change. Only the constraint threshold and the corresponding target policy change.</p>
 
-<p>Because the relabeling distribution depends on the observed trajectory, policy importance weighting alone is insufficient to correct the resulting selection bias. For an objective averaged over a target budget distribution \(p(d_2)\), an additional correction is required:</p>
+<p>Because the relabeling distribution depends on the observed trajectory, policy importance weighting alone is insufficient to correct the resulting selection bias. For an objective averaged over a target budget distribution <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(d_2)</annotation></semantics></math>, an additional correction is required:</p>
 
-\[
-\widetilde{W}(\tau;d_1,d_2)
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>W</mi><mo accent="true">̃</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo>;</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><msub><mi>d</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo>;</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><msub><mi>d</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mfrac><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mn>2</mn></msub><mo>∣</mo><mi>τ</mi><mo>,</mo><msub><mi>d</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\widetilde{W}(\tau;d_1,d_2)
 =
 W(\tau;d_1,d_2)
 \frac{p(d_2)}
-{q(d_2\mid\tau,d_1)}.
-\]
+{q(d_2\mid\tau,d_1)}.</annotation></semantics></math>
 
 <p>Under appropriate support assumptions, this provides a joint-distribution correction for trajectory-level estimates. A mixture of independent budget sampling and cost-based hindsight relabeling can be used to maintain coverage of the target budget distribution.</p>
 
@@ -153,15 +133,13 @@ W(\tau;d_1,d_2)
 
 <p>A natural extension of conventional Lagrangian methods is to introduce a separate nonnegative Lagrange multiplier for each budget:</p>
 
-\[
-\max_\theta
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>max</mo><mi>θ</mi></munder><munder><mo>min</mo><mrow><mi>λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>⋅</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>0</mn></mrow></munder><msub><mi>𝔼</mi><mrow><mi>d</mi><mo>∼</mo><mi>p</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>J</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>J</mi><mi>c</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\max_\theta
 \min_{\lambda(\cdot)\geq 0}
 \mathbb{E}_{d\sim p}
 \left[
 J_r(\theta,d)
 -\lambda(d)(J_c(\theta,d)-d)
-\right].
-\]
+\right].</annotation></semantics></math>
 
 <p>Budget-specific multipliers allow constraints to be handled individually rather than allowing violations at one budget to be compensated by slack at another.</p>
 
@@ -210,9 +188,7 @@ J_r(\theta,d)
 
 <p>Performance will be evaluated across a dense grid of training and held-out budgets. The principal evaluation metrics are the expected cumulative reward, expected cumulative cost, and positive constraint violation:</p>
 
-\[
-v(d)=[J_c(\theta,d)-d]_+.
-\]
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>J</mi><mi>c</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>d</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">v(d)=[J_c(\theta,d)-d]_+.</annotation></semantics></math>
 
 <p>Comparisons will use matched total environment interactions, comparable hyperparameter tuning resources, and multiple random seeds. Computational overhead and per-budget environment interactions will additionally be considered.</p>
 

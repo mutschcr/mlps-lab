@@ -12,11 +12,9 @@ body_html = '''
 
 <p>In Constrained Reinforcement Learning (CRL), the objective is to find a policy that maximizes the expected cumulative reward while satisfying a constraint on the expected cumulative cost:</p>
 
-\[
-\max_\pi J_R(\pi)
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>max</mo><mi>π</mi></munder><msub><mi>J</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="2.0em"></mspace><mtext mathvariant="normal">s.t.</mtext><mspace width="2.0em"></mspace><msub><mi>J</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>d</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\max_\pi J_R(\pi)
 \qquad \text{s.t.} \qquad
-J_C(\pi) \leq d.
-\]
+J_C(\pi) \leq d.</annotation></semantics></math>
 
 <p>Conventional CRL methods attempt to directly optimize a policy satisfying this constraint. However, intermediate policies encountered during training are not necessarily feasible. At the same time, infeasible policies may achieve considerably higher rewards than feasible policies.</p>
 
@@ -24,66 +22,52 @@ J_C(\pi) \leq d.
 
 <h2>Mathematical foundations</h2>
 
-<p>Consider two policies \(\pi_1\) and \(\pi_2\) whose expected cumulative costs satisfy</p>
+<p>Consider two policies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\pi_1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\pi_2</annotation></semantics></math> whose expected cumulative costs satisfy</p>
 
-\[
-J_C(\pi_1) < d < J_C(\pi_2).
-\]
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>π</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mi>d</mi><mo>&lt;</mo><msub><mi>J</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>π</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">J_C(\pi_1) &lt; d &lt; J_C(\pi_2).</annotation></semantics></math>
 
 <p>A mixture policy can be constructed as</p>
 
-\[
-\tilde{\pi}
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>π</mi><mo accent="true">̃</mo></mover><mo>=</mo><mi>α</mi><msub><mi>π</mi><mn>1</mn></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>π</mi><mn>2</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>α</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\tilde{\pi}
 = \alpha\pi_1 + (1-\alpha)\pi_2,
-\qquad \alpha \in [0,1].
-\]
+\qquad \alpha \in [0,1].</annotation></semantics></math>
 
 <p>Here, the mixture is realized by probabilistically selecting one of the two policies at the beginning of each episode and executing it throughout the episode. Consequently, both the expected cumulative reward and cost are linear in the mixture weights:</p>
 
-\[
-J_R(\tilde{\pi})
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>π</mi><mo accent="true">̃</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>α</mi><msub><mi>J</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>π</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>J</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>π</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">J_R(\tilde{\pi})
 = \alpha J_R(\pi_1)
-+ (1-\alpha)J_R(\pi_2),
-\]
++ (1-\alpha)J_R(\pi_2),</annotation></semantics></math>
 
-\[
-J_C(\tilde{\pi})
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>π</mi><mo accent="true">̃</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>α</mi><msub><mi>J</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>π</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>J</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>π</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">J_C(\tilde{\pi})
 = \alpha J_C(\pi_1)
-+ (1-\alpha)J_C(\pi_2).
-\]
++ (1-\alpha)J_C(\pi_2).</annotation></semantics></math>
 
 <p>By choosing</p>
 
-\[
-\alpha =
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mfrac><mrow><msub><mi>J</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>π</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>d</mi></mrow><mrow><msub><mi>J</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>π</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>J</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>π</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">\alpha =
 \frac{J_C(\pi_2)-d}
-{J_C(\pi_2)-J_C(\pi_1)},
-\]
+{J_C(\pi_2)-J_C(\pi_1)},</annotation></semantics></math>
 
-<p>the expected cumulative cost of the resulting mixture satisfies \(J_C(\tilde{\pi})=d\). If the infeasible policy achieves a significantly higher reward, the mixture may outperform the feasible policy while still satisfying the constraint in expectation.</p>
+<p>the expected cumulative cost of the resulting mixture satisfies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>π</mi><mo accent="true">̃</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">J_C(\tilde{\pi})=d</annotation></semantics></math>. If the infeasible policy achieves a significantly higher reward, the mixture may outperform the feasible policy while still satisfying the constraint in expectation.</p>
 
 <p>This principle naturally extends to convex mixtures of arbitrarily many policies:</p>
 
-\[
-\tilde{\pi}=\sum_{i=1}^{N}\alpha_i\pi_i,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>π</mi><mo accent="true">̃</mo></mover><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>α</mi><mi>i</mi></msub><msub><mi>π</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>α</mi><mi>i</mi></msub><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>α</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\tilde{\pi}=\sum_{i=1}^{N}\alpha_i\pi_i,
 \qquad
 \alpha_i\geq 0,
 \qquad
-\sum_{i=1}^{N}\alpha_i=1.
-\]
+\sum_{i=1}^{N}\alpha_i=1.</annotation></semantics></math>
 
 <p>For a fixed collection of policies with known expected rewards and costs, finding the optimal mixture becomes a linear optimization problem:</p>
 
-\[
-\begin{aligned}
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><munder><mo>max</mo><mi>𝛂</mi></munder><mspace width="1.0em"></mspace></mtd><mtd columnalign="left" style="text-align: left"><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>α</mi><mi>i</mi></msub><msub><mi>J</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>π</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mtext mathvariant="normal">s.t.</mtext><mspace width="1.0em"></mspace></mtd><mtd columnalign="left" style="text-align: left"><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>α</mi><mi>i</mi></msub><msub><mi>J</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>π</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>d</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>α</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>α</mi><mi>i</mi></msub><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><mo>∀</mo><mi>i</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
 \max_{\boldsymbol{\alpha}}\quad
-&\sum_{i=1}^{N}\alpha_iJ_R(\pi_i)\\
+&amp;\sum_{i=1}^{N}\alpha_iJ_R(\pi_i)\\
 \text{s.t.}\quad
-&\sum_{i=1}^{N}\alpha_iJ_C(\pi_i)\leq d,\\
-&\sum_{i=1}^{N}\alpha_i=1,\\
-&\alpha_i\geq 0,\quad \forall i.
-\end{aligned}
-\]
+&amp;\sum_{i=1}^{N}\alpha_iJ_C(\pi_i)\leq d,\\
+&amp;\sum_{i=1}^{N}\alpha_i=1,\\
+&amp;\alpha_i\geq 0,\quad \forall i.
+\end{aligned}</annotation></semantics></math>
 
 <p>Geometrically, the achievable reward-cost combinations of such mixtures form the convex hull of the individual policies' expected reward-cost pairs. This makes it possible to exploit complementary properties of historical policies without explicitly optimizing an entirely new policy.</p>
 
@@ -93,12 +77,10 @@ J_C(\tilde{\pi})
 
 <p>One possible approach is to treat the historical policies as fixed while jointly optimizing the mixture weights and the parameters of the current policy:</p>
 
-\[
-\tilde{\pi}_{\theta,\boldsymbol{\alpha}}
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>π</mi><mo accent="true">̃</mo></mover><mrow><mi>θ</mi><mo>,</mo><mi>𝛂</mi></mrow></msub><mo>=</mo><msub><mi>α</mi><mn>0</mn></msub><msub><mi>π</mi><mi>θ</mi></msub><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>α</mi><mi>i</mi></msub><msub><mi>π</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\tilde{\pi}_{\theta,\boldsymbol{\alpha}}
 =
 \alpha_0\pi_\theta
-+\sum_{i=1}^{N}\alpha_i\pi_i.
-\]
++\sum_{i=1}^{N}\alpha_i\pi_i.</annotation></semantics></math>
 
 <p>Since historical trajectories were generated by different policies, their reuse introduces connections to off-policy reinforcement learning. A central question is whether this information can be utilized efficiently without extensive additional sampling or policy evaluations.</p>
 
@@ -106,7 +88,7 @@ J_C(\tilde{\pi})
 
 <p>Another important consideration is the uncertainty associated with empirical reward and cost estimates. Mixtures that appear feasible based on a finite number of trajectories may violate the constraint in expectation. The robustness of mixture optimization under uncertain cost estimates is therefore an important part of the investigation.</p>
 
-<p>To limit the computational and memory overhead of maintaining historical policies, different policy selection strategies can be investigated. These include maintaining the latest \(N\) policies, periodically recording policy checkpoints, or selecting policies according to their reward-cost characteristics. Periodic behavioral cloning could additionally be used to compress the mixture into a single policy, with subsequent evaluation of its reward and constraint satisfaction.</p>
+<p>To limit the computational and memory overhead of maintaining historical policies, different policy selection strategies can be investigated. These include maintaining the latest <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> policies, periodically recording policy checkpoints, or selecting policies according to their reward-cost characteristics. Periodic behavioral cloning could additionally be used to compress the mixture into a single policy, with subsequent evaluation of its reward and constraint satisfaction.</p>
 
 <p>The proposed method is intended as a plug-in extension to existing constrained reinforcement learning algorithms, such as Constrained Policy Optimization (CPO) and Lagrangian methods. It could potentially also be developed into a standalone CRL method based on strategically combining feasible and infeasible policies.</p>
 
