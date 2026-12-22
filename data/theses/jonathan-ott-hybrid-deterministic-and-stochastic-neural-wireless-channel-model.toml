@@ -1,0 +1,28 @@
+detail_slug = "stochastic_deterministic_chanmod_masterthesis"
+supervisors = ["Jonathan Ott", "Christopher Mutschler"]
+filename_owner = "Jonathan Ott"
+title = "Hybrid Deterministic and Stochastic Neural Wireless Channel Model"
+type = "Master Thesis"
+status = "open"
+tags = ["5G & 6G", "Wireless Communication", "Machine Learning"]
+posted = "2026-12-22"
+summary = "This thesis aims to develop neural wireless channel interpolation method that captures both deterministic and stochastic behavior to reduce measurement overhead and improve data throughput."
+image = "../assets/media/2026/12/det_stoch_chan_mod.png"
+
+body_html = '''
+<p style="text-align: justify;"></p>
+<p>Wireless communications rely on accurate physical information about the electromagnetic propagation channel to compensate for unwanted signal components caused by the reflection of electromagnetic waves from obstacles in the surrounding environment. This is achieved by continuously transmitting probing signals to estimate the current channel conditions, thereby consuming resources that could otherwise be used for data transmission. To increase throughput, network providers aim to reduce the number of channel measurements required to maintain a stable communication link.
+<p>A current research direction focuses on the interpolation of channel properties or measurement signals between known spatial positions. The key challenge lies in the complex patterns of destructive and constructive interference in bandwidth-limited channels, which cause strong signal fluctuations even over small spatial distances. In this context, deep learning approaches have shown promising results due to their ability to capture nonlinear relationships between known samples. The overall objective is to learn the complex behavior of the propagation channel within a specific environment.
+<p>While existing studies have successfully applied deep learning approaches to the channel interpolation problem, current methods often focus on wideband channels that exhibit predominantly deterministic behavior. However, as the bandwidth decreases, an increasing proportion of the channel measurement exhibits stochastic characteristics due to the complex interference of numerous overlapping signal components. This results in a signal that exhibits both pronounced deterministic and stochastic behavior. 
+<p>This work aims to investigate hybrid deterministic and stochastic wireless channel interpolation methods that employ neural networks to interpolate between known channel measurements. First, a literature research of existing channel models will be performed and a candidate model that incorporates both the stochastic and deterministic part of the wireless channel is selected. Second, a methodological concept will be created that adapts current machine-learning methods to match the candidate wireless channel model.  Third, the method will be implemented and evaluated either on simulated or real-world datasets.  
+<p><strong>Required Skills:</strong></p>
+<p></p>
+<ul>
+<li>Python</li>
+<li>Knowledge of machine learning</li>
+<li>Knowledge of statistics</li>
+<li>Basic knowledge about signal processing</li>
+<li>Optional: Knowledge of wireless systems</li>
+</ul>
+<p><strong>Supervisors:</strong> <a href="mailto:jonathan.ott@utn.de">Jonathan Ott</a>, <a href="mailto:christopher.mutschler@iis.fraunhofer.de">Christopher Mutschler</a></p>
+'''
