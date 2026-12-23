@@ -1,0 +1,27 @@
+title = "Latency Minimization of Order-Preserving Distributed Event-Based Systems"
+authors = ["Christopher Mutschler"]
+date = "2014-01-01"
+venue = "Dissertation, Friedrich-Alexander-Universität Erlangen-Nürnberg, Verlag Dr. Hut"
+profiles = ["christopher-mutschler"]
+doi = ""
+abstract = "This dissertation examines how distributed systems can process events with low latency while preserving their order across multiple data streams."
+bibtex = '''
+@PHDTHESIS{mutschler2014latency,
+  author={Mutschler, Christopher},
+  title={{Latency Minimization of Order-Preserving Distributed Event-Based Systems}},
+  year={2014},
+  school={Friedrich-Alexander-Universität Erlangen-Nürnberg},
+  publisher={Verlag Dr. Hut},
+  isbn={978-3-8439-1472-7},
+  url={https://www.dr.hut-verlag.de/978-3-8439-1472-7.html}}'''
+
+[links]
+Website = "https://www.dr.hut-verlag.de/978-3-8439-1472-7.html"
+
+[image]
+src = "/assets/media/publications/latency-minimization-of-order-preserving-distributed-event-based-systems.png"
+alt = ""
+width = 300
+height = 192
+sizes = "(max-width: 300px) 100vw, 300px"
+class = "attachment-medium size-medium"

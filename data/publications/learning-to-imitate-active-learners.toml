@@ -1,0 +1,27 @@
+# Check before publishing: CV title and author list differ from arXiv v3 (IALE).
+title = "Learning to Imitate Active Learners"
+authors = ["Christoffer Löffler", "Sascha Riechel", "Karthik Ayyalasomayajula", "Christopher Mutschler"]
+date = "2020-01-01"
+venue = "arXiv"
+profiles = ["christopher-mutschler"]
+doi = ""
+abstract = "This work explores how an active learning policy can imitate sample selection strategies to decide which unlabeled examples to annotate next."
+bibtex = '''
+@MISC{loeffler2020learning,
+  author={Löffler, Christoffer and Riechel, Sascha and Ayyalasomayajula, Karthik and Mutschler, Christopher},
+  title={{Learning to Imitate Active Learners}},
+  year={2020},
+  archivePrefix={arXiv},
+  eprint={2007.04637v1},
+  url={https://arxiv.org/abs/2007.04637v1}}'''
+
+[links]
+Website = "https://arxiv.org/abs/2007.04637v1"
+
+[image]
+src = "/assets/media/publications/learning-to-imitate-active-learners.png"
+alt = ""
+width = 300
+height = 192
+sizes = "(max-width: 300px) 100vw, 300px"
+class = "attachment-medium size-medium"

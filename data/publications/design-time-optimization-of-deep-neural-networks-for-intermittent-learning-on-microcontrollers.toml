@@ -1,0 +1,25 @@
+title = "Design-Time Optimization of Deep Neural Networks for Intermittent Learning on Microcontrollers"
+authors = ["Jakob Schubert", "Maximilian Kasper", "Maximilian Linke", "Benedict Herzog", "Mark Deutel", "Axel Plinge", "Dominik Seuß", "Christopher Mutschler"]
+date = "2026-01-01"
+venue = "ITEM Workshop on IoT, Edge, and Mobile for Embedded Machine Learning at ECML PKDD"
+profiles = ["christopher-mutschler", "mark-deutel"]
+doi = ""
+abstract = "A hardware-aware energy model guides the search for neural networks that can learn on microcontrollers with intermittent power. The design process balances predictive performance and energy demands."
+bibtex = '''
+@INPROCEEDINGS{schubert2026design,
+  author={Schubert, Jakob and Kasper, Maximilian and Linke, Maximilian and Herzog, Benedict and Deutel, Mark and Plinge, Axel and Seuß, Dominik and Mutschler, Christopher},
+  booktitle={ITEM Workshop on IoT, Edge, and Mobile for Embedded Machine Learning at ECML PKDD},
+  title={{Design-Time Optimization of Deep Neural Networks for Intermittent Learning on Microcontrollers}},
+  year={2026},
+  url={https://arxiv.org/abs/2608.03589}}'''
+
+[links]
+Website = "https://arxiv.org/abs/2608.03589"
+
+[image]
+src = "/assets/media/publications/design-time-optimization-of-deep-neural-networks-for-intermittent-learning-on-microcontrollers.png"
+alt = ""
+width = 300
+height = 192
+sizes = "(max-width: 300px) 100vw, 300px"
+class = "attachment-medium size-medium"

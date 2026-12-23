@@ -1,0 +1,26 @@
+title = "VAE-based Feature Disentanglement for Data Augmentation and Compression in Generalized GNSS Interference Classification"
+authors = ["Lucas Heublein", "Simon Kocher", "Tobias Feigl", "Alexander Rügamer", "Christopher Mutschler", "Felix Ott"]
+date = "2025-01-01"
+venue = "International Conference on Localization and GNSS (ICL-GNSS)"
+profiles = ["christopher-mutschler"]
+doi = "https://doi.org/10.1109/ICL-GNSS65520.2025.11046129"
+abstract = "A variational autoencoder separates features of GNSS interference signals. The resulting representation supports both data augmentation and compression for interference classification."
+bibtex = '''
+@INPROCEEDINGS{11046129,
+  author={Heublein, Lucas and Kocher, Simon and Feigl, Tobias and Rügamer, Alexander and Mutschler, Christopher and Ott, Felix},
+  booktitle={International Conference on Localization and GNSS (ICL-GNSS)},
+  title={{VAE-based Feature Disentanglement for Data Augmentation and Compression in Generalized GNSS Interference Classification}},
+  year={2025},
+  doi={10.1109/ICL-GNSS65520.2025.11046129},
+  url={https://arxiv.org/abs/2504.10556}}'''
+
+[links]
+Website = "https://arxiv.org/abs/2504.10556"
+
+[image]
+src = "/assets/media/publications/vae-based-feature-disentanglement-for-data-augmentation-and-compression-in-generalized-gnss-interference-classification.png"
+alt = ""
+width = 300
+height = 192
+sizes = "(max-width: 300px) 100vw, 300px"
+class = "attachment-medium size-medium"

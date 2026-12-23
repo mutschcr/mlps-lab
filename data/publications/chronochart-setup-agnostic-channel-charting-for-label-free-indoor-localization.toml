@@ -1,0 +1,25 @@
+title = "ChronoChart: Setup-Agnostic Channel Charting for Label-Free Indoor Localization"
+authors = ["Majid Sharghi Foroushani", "Jonas Pirkl", "Jonathan Ott", "Maximilian Stahlke", "George Yammine", "Tobias Feigl", "Christopher Mutschler"]
+date = "2026-01-01"
+venue = "16th International Conference on Indoor Positioning and Indoor Navigation (IPIN)"
+profiles = ["christopher-mutschler", "jonas-pirkl", "jonathan-ott"]
+doi = ""
+abstract = "ChronoChart learns indoor maps from wireless measurements without position labels. It uses the timing of observations to preserve local movement and align representations across measurement setups."
+bibtex = '''
+@INPROCEEDINGS{foroushani2026chronochart,
+  author={Sharghi Foroushani, Majid and Pirkl, Jonas and Ott, Jonathan and Stahlke, Maximilian and Yammine, George and Feigl, Tobias and Mutschler, Christopher},
+  booktitle={16th International Conference on Indoor Positioning and Indoor Navigation (IPIN)},
+  title={{ChronoChart: Setup-Agnostic Channel Charting for Label-Free Indoor Localization}},
+  year={2026},
+  url={https://arxiv.org/abs/2610.25199}}'''
+
+[links]
+Website = "https://arxiv.org/abs/2610.25199"
+
+[image]
+src = "/assets/media/publications/chronochart-setup-agnostic-channel-charting-for-label-free-indoor-localization.png"
+alt = ""
+width = 300
+height = 192
+sizes = "(max-width: 300px) 100vw, 300px"
+class = "attachment-medium size-medium"

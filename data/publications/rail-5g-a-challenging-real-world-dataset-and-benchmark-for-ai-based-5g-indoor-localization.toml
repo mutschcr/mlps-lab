@@ -1,0 +1,25 @@
+title = "RAIL-5G: A Challenging Real-World Dataset and Benchmark for AI-Based 5G Indoor Localization"
+authors = ["Jonas Pirkl", "Andreas Eidloth", "Maximilian Kasparek", "Tobias Feigl", "Christopher Mutschler"]
+date = "2026-01-01"
+venue = "16th International Conference on Indoor Positioning and Indoor Navigation (IPIN)"
+profiles = ["christopher-mutschler", "jonas-pirkl"]
+doi = ""
+abstract = "RAIL-5G provides channel impulse responses recorded in a working railway maintenance facility. The benchmark lets researchers compare indoor positioning methods under real industrial conditions."
+bibtex = '''
+@INPROCEEDINGS{pirkl2026rail,
+  author={Pirkl, Jonas and Eidloth, Andreas and Kasparek, Maximilian and Feigl, Tobias and Mutschler, Christopher},
+  booktitle={16th International Conference on Indoor Positioning and Indoor Navigation (IPIN)},
+  title={{RAIL-5G: A Challenging Real-World Dataset and Benchmark for AI-Based 5G Indoor Localization}},
+  year={2026},
+  url={https://arxiv.org/abs/2610.25201}}'''
+
+[links]
+Website = "https://arxiv.org/abs/2610.25201"
+
+[image]
+src = "/assets/media/publications/rail-5g-a-challenging-real-world-dataset-and-benchmark-for-ai-based-5g-indoor-localization.png"
+alt = ""
+width = 300
+height = 192
+sizes = "(max-width: 300px) 100vw, 300px"
+class = "attachment-medium size-medium"

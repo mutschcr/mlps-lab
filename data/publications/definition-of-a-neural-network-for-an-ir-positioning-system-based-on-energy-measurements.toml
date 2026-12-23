@@ -1,0 +1,25 @@
+title = "Definition of a Neural Network for an IR Positioning System based on Energy Measurements"
+authors = ["David Moltó", "Elena Aparicio-Esteve", "Álvaro Hernández", "Tobias Feigl", "Christopher Mutschler", "Jesús Ureña"]
+date = "2025-01-01"
+venue = "15th International Conference on Indoor Positioning and Indoor Navigation (IPIN)"
+profiles = ["christopher-mutschler"]
+doi = "https://doi.org/10.1109/IPIN66788.2025.11213161"
+abstract = "The study investigates how a neural network can estimate position from energy measurements in an infrared positioning system."
+bibtex = '''
+@INPROCEEDINGS{11213161,
+  author={Moltó, David and Aparicio-Esteve, Elena and Hernández, Álvaro and Feigl, Tobias and Mutschler, Christopher and Ureña, Jesús},
+  booktitle={15th International Conference on Indoor Positioning and Indoor Navigation (IPIN)},
+  title={{Definition of a Neural Network for an IR Positioning System based on Energy Measurements}},
+  year={2025},
+  doi={10.1109/IPIN66788.2025.11213161}}'''
+
+[links]
+Website = "https://doi.org/10.1109/IPIN66788.2025.11213161"
+
+[image]
+src = "/assets/media/publications/definition-of-a-neural-network-for-an-ir-positioning-system-based-on-energy-measurements.png"
+alt = ""
+width = 300
+height = 192
+sizes = "(max-width: 300px) 100vw, 300px"
+class = "attachment-medium size-medium"

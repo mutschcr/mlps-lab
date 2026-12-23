@@ -1,0 +1,22 @@
+title = "Towards a Distributed Self-Optimizing Event Processing System for Realtime Locating Systems (RTLS)"
+authors = ["Christopher Mutschler", "Michael Philippsen"]
+date = "2012-01-01"
+venue = "DEBS PhD Workshops, 6th ACM International Conference on Distributed Event-Based Systems"
+profiles = ["christopher-mutschler"]
+doi = ""
+abstract = "This workshop contribution outlines a distributed event processing system that adapts its operation to the demands of real-time location data."
+bibtex = '''
+@INPROCEEDINGS{mutschler2012towards,
+  author={Mutschler, Christopher and Philippsen, Michael},
+  booktitle={DEBS PhD Workshops, 6th ACM International Conference on Distributed Event-Based Systems},
+  title={{Towards a Distributed Self-Optimizing Event Processing System for Realtime Locating Systems (RTLS)}},
+  year={2012},
+  address={Berlin, Germany}}'''
+
+[image]
+src = "/assets/media/publications/towards-a-distributed-self-optimizing-event-processing-system-for-realtime-locating-systems-rtls.png"
+alt = ""
+width = 300
+height = 192
+sizes = "(max-width: 300px) 100vw, 300px"
+class = "attachment-medium size-medium"

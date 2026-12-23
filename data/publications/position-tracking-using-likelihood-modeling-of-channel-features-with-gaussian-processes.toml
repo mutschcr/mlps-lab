@@ -1,0 +1,27 @@
+title = "Position Tracking using Likelihood Modeling of Channel Features with Gaussian Processes"
+authors = ["Sebastian Kram", "Christopher Kraus", "Tobias Feigl", "Maximilian Stahlke", "Jörg Robert", "Christopher Mutschler"]
+date = "2022-01-01"
+venue = "arXiv"
+profiles = ["christopher-mutschler"]
+doi = "https://doi.org/10.48550/arXiv.2203.13110"
+abstract = "Gaussian processes model how radio channel features vary with location. The resulting likelihoods allow a tracking system to combine radio measurements with other observations."
+bibtex = '''
+@MISC{kram2022position,
+  author={Kram, Sebastian and Kraus, Christopher and Feigl, Tobias and Stahlke, Maximilian and Robert, Jörg and Mutschler, Christopher},
+  title={{Position Tracking using Likelihood Modeling of Channel Features with Gaussian Processes}},
+  year={2022},
+  archivePrefix={arXiv},
+  eprint={2203.13110},
+  doi={10.48550/arXiv.2203.13110},
+  url={https://arxiv.org/abs/2203.13110}}'''
+
+[links]
+Website = "https://arxiv.org/abs/2203.13110"
+
+[image]
+src = "/assets/media/publications/position-tracking-using-likelihood-modeling-of-channel-features-with-gaussian-processes.png"
+alt = ""
+width = 300
+height = 192
+sizes = "(max-width: 300px) 100vw, 300px"
+class = "attachment-medium size-medium"

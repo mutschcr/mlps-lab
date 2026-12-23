@@ -1,0 +1,25 @@
+title = "AI-Augmented Digital Twin Framework for Scalable 5G/6G Network Densification"
+authors = ["Jakob Schubert", "George Yammine", "Piotr Karbownik", "Andrea Maestri", "Nisha George", "Maximilian Stahlke", "Tobias Feigl", "Christopher Mutschler", "Dominik Seuß"]
+date = "2025-01-01"
+venue = "15th International Conference on Indoor Positioning and Indoor Navigation (IPIN)"
+profiles = ["christopher-mutschler"]
+doi = "https://doi.org/10.1109/IPIN66788.2025.11213435"
+abstract = "The framework combines automated feature extraction, 3D digital twins and ray tracing to evaluate potential radio sites for denser mobile networks."
+bibtex = '''
+@INPROCEEDINGS{11213435,
+  author={Schubert, Jakob and Yammine, George and Karbownik, Piotr and Maestri, Andrea and George, Nisha and Stahlke, Maximilian and Feigl, Tobias and Mutschler, Christopher and Seuß, Dominik},
+  booktitle={15th International Conference on Indoor Positioning and Indoor Navigation (IPIN)},
+  title={{AI-Augmented Digital Twin Framework for Scalable 5G/6G Network Densification}},
+  year={2025},
+  doi={10.1109/IPIN66788.2025.11213435}}'''
+
+[links]
+Website = "https://doi.org/10.1109/IPIN66788.2025.11213435"
+
+[image]
+src = "/assets/media/publications/ai-augmented-digital-twin-framework-for-scalable-5g-6g-network-densification.png"
+alt = ""
+width = 300
+height = 192
+sizes = "(max-width: 300px) 100vw, 300px"
+class = "attachment-medium size-medium"

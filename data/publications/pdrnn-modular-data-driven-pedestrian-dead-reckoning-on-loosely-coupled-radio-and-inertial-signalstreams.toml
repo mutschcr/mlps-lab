@@ -1,0 +1,27 @@
+title = "PDRNN: Modular Data-driven Pedestrian Dead Reckoning on Loosely Coupled Radio- and Inertial-Signalstreams"
+authors = ["Peter Bauer", "Andreas Porada", "Felix Ott", "Christopher Mutschler", "Tobias Feigl"]
+date = "2025-01-01"
+venue = "IEEE/ION Position, Location and Navigation Symposium (PLANS)"
+profiles = ["christopher-mutschler"]
+doi = "https://doi.org/10.1109/PLANS61210.2025.11028330"
+abstract = "PDRNN estimates pedestrian motion from accelerometer and gyroscope readings. Separate models estimate orientation and movement, while radio observations can stabilize the resulting trajectory."
+bibtex = '''
+@INPROCEEDINGS{11028330,
+  author={Bauer, Peter and Porada, Andreas and Ott, Felix and Mutschler, Christopher and Feigl, Tobias},
+  booktitle={IEEE/ION Position, Location and Navigation Symposium (PLANS)},
+  title={{PDRNN: Modular Data-driven Pedestrian Dead Reckoning on Loosely Coupled Radio- and Inertial-Signalstreams}},
+  year={2025},
+  pages={23--34},
+  doi={10.1109/PLANS61210.2025.11028330},
+  url={https://arxiv.org/abs/2605.15252}}'''
+
+[links]
+Website = "https://arxiv.org/abs/2605.15252"
+
+[image]
+src = "/assets/media/publications/pdrnn-modular-data-driven-pedestrian-dead-reckoning-on-loosely-coupled-radio-and-inertial-signalstreams.png"
+alt = ""
+width = 300
+height = 192
+sizes = "(max-width: 300px) 100vw, 300px"
+class = "attachment-medium size-medium"

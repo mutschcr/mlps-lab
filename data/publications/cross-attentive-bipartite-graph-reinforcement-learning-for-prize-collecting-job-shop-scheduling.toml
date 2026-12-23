@@ -1,0 +1,25 @@
+title = "Cross-Attentive Bipartite Graph Reinforcement Learning for Prize-Collecting Job Shop Scheduling"
+authors = ["Alexander Mattick", "Louis Sturm", "Felix Müller", "Sebastian Loftus", "Haris Asif", "Axel Plinge", "Christopher Mutschler", "Jaspar Pahl", "Dominik Seuß", "Quirin Göttl"]
+date = "2025-01-01"
+venue = "Proceedings of the Second Workshop on AI in Production"
+profiles = ["christopher-mutschler", "alexander-mattick"]
+doi = ""
+abstract = "A reinforcement learning agent matches workers to tasks using cross-attention on a bipartite graph. Its scheduling decisions account for worker availability, skills and task readiness."
+bibtex = '''
+@INPROCEEDINGS{mattick2025cross,
+  author={Mattick, Alexander and Sturm, Louis and Müller, Felix and Loftus, Sebastian and Asif, Haris and Plinge, Axel and Mutschler, Christopher and Pahl, Jaspar and Seuß, Dominik and Göttl, Quirin},
+  booktitle={Proceedings of the Second Workshop on AI in Production},
+  title={{Cross-Attentive Bipartite Graph Reinforcement Learning for Prize-Collecting Job Shop Scheduling}},
+  year={2025},
+  url={https://fis.uni-bamberg.de/server/api/core/bitstreams/a7ab0a37-0b95-4974-83bd-d7b07384f0ce/content#page=48}}'''
+
+[links]
+Website = "https://fis.uni-bamberg.de/server/api/core/bitstreams/a7ab0a37-0b95-4974-83bd-d7b07384f0ce/content#page=48"
+
+[image]
+src = "/assets/media/publications/cross-attentive-bipartite-graph-reinforcement-learning-for-prize-collecting-job-shop-scheduling.png"
+alt = ""
+width = 300
+height = 192
+sizes = "(max-width: 300px) 100vw, 300px"
+class = "attachment-medium size-medium"

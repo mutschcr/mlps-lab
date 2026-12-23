@@ -1,0 +1,25 @@
+title = "EchoNeRF: Time-Resolved RF Channel Synthesis with Neural Radiance Fields for Localization"
+authors = ["Lukas Schelenz", "Jonathan Ott", "Jonas Pirkl", "Jaspar Pahl", "Tobias Feigl", "Christopher Mutschler"]
+date = "2026-01-01"
+venue = "16th International Conference on Indoor Positioning and Indoor Navigation (IPIN)"
+profiles = ["christopher-mutschler", "jonas-pirkl", "jonathan-ott"]
+doi = ""
+abstract = "EchoNeRF uses neural radiance fields to synthesize radio channels for localization. The representation captures how radio signals arrive at different delays."
+bibtex = '''
+@INPROCEEDINGS{schelenz2026echonerf,
+  author={Schelenz, Lukas and Ott, Jonathan and Pirkl, Jonas and Pahl, Jaspar and Feigl, Tobias and Mutschler, Christopher},
+  booktitle={16th International Conference on Indoor Positioning and Indoor Navigation (IPIN)},
+  title={{EchoNeRF: Time-Resolved RF Channel Synthesis with Neural Radiance Fields for Localization}},
+  year={2026},
+  url={https://www.ipin-conference.org/2026/prog_day02.html}}'''
+
+[links]
+Website = "https://www.ipin-conference.org/2026/prog_day02.html"
+
+[image]
+src = "/assets/media/publications/echonerf-time-resolved-rf-channel-synthesis-with-neural-radiance-fields-for-localization.png"
+alt = ""
+width = 300
+height = 192
+sizes = "(max-width: 300px) 100vw, 300px"
+class = "attachment-medium size-medium"

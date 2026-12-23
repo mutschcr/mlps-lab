@@ -1,0 +1,27 @@
+title = "A Framework for Location-Based VR Applications"
+authors = ["Jean-Luc Lugrin", "Florian Kern", "Constantin Kleinbeck", "Daniel Roth", "Christian Daxer", "Tobias Feigl", "Christopher Mutschler", "Marc Erich Latoschik"]
+date = "2019-01-01"
+venue = "16. Workshop der GI-Fachgruppe Virtuelle Realität und Augmented Reality (VR/AR)"
+profiles = ["christopher-mutschler"]
+doi = "https://doi.org/10.2370/9783844068870"
+abstract = "The framework supports location-based virtual reality applications in large tracking spaces. It lets developers study how groups of visitors move through shared virtual environments."
+bibtex = '''
+@INPROCEEDINGS{lugrin2019a,
+  author={Lugrin, Jean-Luc and Kern, Florian and Kleinbeck, Constantin and Roth, Daniel and Daxer, Christian and Feigl, Tobias and Mutschler, Christopher and Latoschik, Marc Erich},
+  booktitle={16. Workshop der GI-Fachgruppe Virtuelle Realität und Augmented Reality (VR/AR)},
+  title={{A Framework for Location-Based VR Applications}},
+  year={2019},
+  publisher={Shaker Verlag},
+  doi={10.2370/9783844068870},
+  url={https://cris.fau.de/publications/228803872/}}'''
+
+[links]
+Website = "https://cris.fau.de/publications/228803872/"
+
+[image]
+src = "/assets/media/publications/a-framework-for-location-based-vr-applications.png"
+alt = ""
+width = 300
+height = 192
+sizes = "(max-width: 300px) 100vw, 300px"
+class = "attachment-medium size-medium"

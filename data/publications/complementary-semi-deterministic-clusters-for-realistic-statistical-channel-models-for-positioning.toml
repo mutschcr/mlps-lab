@@ -1,0 +1,27 @@
+title = "Complementary Semi-Deterministic Clusters for Realistic Statistical Channel Models for Positioning"
+authors = ["Mohammad Alawieh", "Ernst Eberlein", "Stephan Jäckel", "Norbert Franke", "Birendra Ghimire", "Tobias Feigl", "George Yammine", "Christopher Mutschler"]
+date = "2022-01-01"
+venue = "arXiv"
+profiles = ["christopher-mutschler"]
+doi = "https://doi.org/10.48550/arXiv.2207.07837"
+abstract = "The channel model combines fixed, specular and random clusters to simulate multipath propagation for positioning. Measurements from a real deployment provide a reference for the simulations."
+bibtex = '''
+@MISC{alawieh2022complementary,
+  author={Alawieh, Mohammad and Eberlein, Ernst and Jäckel, Stephan and Franke, Norbert and Ghimire, Birendra and Feigl, Tobias and Yammine, George and Mutschler, Christopher},
+  title={{Complementary Semi-Deterministic Clusters for Realistic Statistical Channel Models for Positioning}},
+  year={2022},
+  archivePrefix={arXiv},
+  eprint={2207.07837},
+  doi={10.48550/arXiv.2207.07837},
+  url={https://arxiv.org/abs/2207.07837}}'''
+
+[links]
+Website = "https://arxiv.org/abs/2207.07837"
+
+[image]
+src = "/assets/media/publications/complementary-semi-deterministic-clusters-for-realistic-statistical-channel-models-for-positioning.png"
+alt = ""
+width = 300
+height = 192
+sizes = "(max-width: 300px) 100vw, 300px"
+class = "attachment-medium size-medium"
