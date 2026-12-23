@@ -101,9 +101,40 @@
 <span aria-current="page" class="page-numbers current">6</span>
 <a class="page-numbers" href="page/7/">7</a>
 <a class="page-numbers" href="page/8/">8</a>
-<a class="page-numbers" href="page/9/">9</a>
+<span class="page-numbers dots">…</span>
+<a class="page-numbers" href="page/10/">10</a>
 <a class="next page-numbers" href="page/7/">Next ›</a>
 </span></p>
+<article class="publication-card">
+  <div class="publication-image"><img src="../assets/media/publications/domain-adaptation-for-time-series-classification-to-mitigate-covariate-s-3746.png" alt="" decoding="async" loading="lazy" width="300" height="148" class="attachment-medium size-medium"></div>
+  <div class="publication-content">
+    <h3 class="publication-title"><a href="https://dl.acm.org/doi/abs/10.1145/3503161.3548167">Domain Adaptation for Time-Series Classification to Mitigate Covariate Shift</a></h3>
+    <div class="publication-authors">Felix Ott, David Rügamer, Lucas Heublein, Bernd Bischl, Christopher Mutschler</div>
+    <div class="publication-meta"><span>30th ACM International Conference on Multimedia</span><span>2022</span></div>
+    <div class="publication-description"><p>We propose a novel supervised DA based on two steps. First, we search for an optimal class-dependent transformation from the source to the target domain from a few samples. We consider optimal transport methods such as the earth mover&#x27;s distance, Sinkhorn transport and correlation alignment. Second, we use embedding similarity techniques to select the corresponding transformation at inference. We use correlation metrics and higher-order moment matching techniques.</p></div>
+    <div class="publication-links">
+      <a class="publication-link" href="https://dl.acm.org/doi/abs/10.1145/3503161.3548167" target="_blank" rel="noopener">Website</a>
+      <textarea class="publication-bibtex-source" hidden>@inproceedings{10.1145/3503161.3548167,
+author = {Ott, Felix and R{\&quot;u}gamer, David and Heublein, Lucas and Bischl, Bernd and Mutschler, Christopher},
+title = {Domain Adaptation for Time-Series Classification to Mitigate Covariate Shift},
+year = {2022},
+isbn = {9781450392037},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3503161.3548167},
+doi = {10.1145/3503161.3548167},
+abstract = {The performance of a machine learning model degrades when it is applied to data from a similar but different domain than the data it has initially been trained on. To mitigate this domain shift problem, domain adaptation (DA) techniques search for an optimal transformation that converts the (current) input data from a source domain to a target domain to learn a domain-invariant representation that reduces domain discrepancy. This paper proposes a novel supervised DA based on two steps. First, we search for an optimal class-dependent transformation from the source to the target domain from a few samples. We consider optimal transport methods such as the earth mover&#x27;s distance, Sinkhorn transport and correlation alignment. Second, we use embedding similarity techniques to select the corresponding transformation at inference. We use correlation metrics and higher-order moment matching techniques. We conduct an extensive evaluation on time-series datasets with domain shift including simulated and various online handwriting datasets to demonstrate the performance.},
+booktitle = {Proceedings of the 30th ACM International Conference on Multimedia},
+pages = {5934–5943},
+numpages = {10},
+keywords = {time-series classification, optimal transport, online handwriting recognition, embedding similarity, domain shift, domain adaptation},
+location = {Lisboa, Portugal},
+series = {MM &#x27;22}
+}</textarea>
+      <button type="button" class="publication-link publication-bibtex-button">BibTeX</button>
+    </div>
+  </div>
+</article>
 <article class="publication-card">
   <div class="publication-image"><img src="../assets/media/publications/driver-dojo-a-benchmark-for-generalizable-reinforcement-learning-for-aut-3845.png" alt="" decoding="async" loading="lazy" width="300" height="209" class="attachment-medium size-medium"></div>
   <div class="publication-content">
@@ -452,29 +483,6 @@ keywords = {Siamese neural networks, assignment problem, metric learning}
     </div>
   </div>
 </article>
-<article class="publication-card">
-  <div class="publication-image"><img src="../assets/media/publications/estimating-toa-reliability-with-variational-autoencoders-3763.png" alt="" decoding="async" loading="lazy" width="300" height="140" class="attachment-medium size-medium"></div>
-  <div class="publication-content">
-    <h3 class="publication-title"><a href="https://ieeexplore.ieee.org/abstract/document/9503384">Estimating TOA Reliability with Variational Autoencoders</a></h3>
-    <div class="publication-authors">Maximilian Stahlke, Sebastian Kram, Felix Ott, Tobias Feigl, Christopher Mutschler</div>
-    <div class="publication-meta"><span>IEEE Sensors Journal</span><span>2021</span></div>
-    <div class="publication-description"><p>We propose to use generative deep learning models for out-of-distribution detection based on channel impulse responses (CIRs). We use a Variational Autoencoder (VAE) to predict an anomaly score for the channel of a TOF-based Ultra-wideband (UWB) system. Our experiments show that a VAE trained only on line-of-sight (LOS) training data generalizes well to new environments and detects non-line-of-sight CIRs with an accuracy of 85%. We also show that integrating our anomaly score into a TOF-based extended Kalman filter (EKF) improves tracking performance by over 25%.</p></div>
-    <div class="publication-links">
-      <a class="publication-link" href="https://ieeexplore.ieee.org/abstract/document/9503384" target="_blank" rel="noopener">Website</a>
-      <textarea class="publication-bibtex-source" hidden>@ARTICLE{9503384,
-  author={Stahlke, Maximilian and Kram, Sebastian and Ott, Felix and Feigl, Tobias and Mutschler, Christopher},
-  journal={IEEE Sensors Journal}, 
-  title={Estimating TOA Reliability With Variational Autoencoders}, 
-  year={2022},
-  volume={22},
-  number={6},
-  pages={5133-5140},
-  keywords={Feature extraction;Location awareness;Sensors;Reliability;Training;Support vector machines;Receivers;NLOS identification;NLOS mitigation;channel quality estimation;CIR;UWB;deep learning;VAE},
-  doi={10.1109/JSEN.2021.3101933}}</textarea>
-      <button type="button" class="publication-link publication-bibtex-button">BibTeX</button>
-    </div>
-  </div>
-</article>
 <p class="pods-pagination"><span class="pods-pagination-paginate">
 <a class="prev page-numbers" href="page/5/">‹ Previous</a>
 <a class="page-numbers" href="./">1</a>
@@ -484,7 +492,8 @@ keywords = {Siamese neural networks, assignment problem, metric learning}
 <span aria-current="page" class="page-numbers current">6</span>
 <a class="page-numbers" href="page/7/">7</a>
 <a class="page-numbers" href="page/8/">8</a>
-<a class="page-numbers" href="page/9/">9</a>
+<span class="page-numbers dots">…</span>
+<a class="page-numbers" href="page/10/">10</a>
 <a class="next page-numbers" href="page/7/">Next ›</a>
 </span></p>
 <!-- publications:end -->

@@ -1,0 +1,29 @@
+title = "Neural Network Approach for Handling Uncalibrated and Nonlinear Operation of an Infrared Positioning System"
+authors = ["David Moltó", "Elena Aparicio-Esteve", "Álvaro Hernández", "Tobias Feigl", "Christopher Mutschler", "Jesús Ureña"]
+date = "2025-01-01"
+venue = "IEEE Transactions on Instrumentation and Measurement"
+profiles = ["christopher-mutschler"]
+doi = "https://doi.org/10.1109/TIM.2026.3764599"
+abstract = "The proposed infrared positioning system uses a neural network trained with rotation-based data augmentation to track moving targets without geometric calibration. Indoor experiments demonstrated accuracy comparable to conventional angle-of-arrival methods within standard coverage regions and superior performance beyond them, with 90% of positioning errors remaining within 0.45 m."
+bibtex = '''
+@ARTICLE{11854412,
+  author={Moltó, David and Aparicio-Esteve, Elena and Hernández, Álvaro and Feigl, Tobias and Mutschler, Christopher and Ureña, Jesús},
+  journal={IEEE Transactions on Instrumentation and Measurement}, 
+  title={Neural Network Approach for Handling Uncalibrated and Nonlinear Operation of an Infrared Positioning System}, 
+  year={2026},
+  volume={},
+  number={},
+  pages={1-1},
+  keywords={Modeling;Receivers;Measurement;Lighting;Image sensors;Training;Light emitting diodes;Trajectory;Accuracy;Distance measurement;Neural Network-Based Positioning;Infrared Localization;Rotation-Based Data Augmentation},
+  doi={10.1109/TIM.2026.3764599}}}'''
+
+[links]
+Website = "https://ieeexplore.ieee.org/document/11854412"
+
+[image]
+src = "/assets/media/publications/neural-network-approach-for-handling-uncalibrated-and-nonlinear-operation-of-an-infrared-positioning-system.png"
+alt = ""
+width = 300
+height = 192
+sizes = "(max-width: 300px) 100vw, 300px"
+class = "attachment-medium size-medium"
